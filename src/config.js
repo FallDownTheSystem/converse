@@ -220,6 +220,12 @@ const CONFIG_SCHEMA = {
       secret: true,
       description: 'abliteration.ai API key',
     },
+    MORSE_API_KEY: {
+      type: 'string',
+      required: false,
+      secret: true,
+      description: 'Morse API key',
+    },
     TYPESAFE_API_KEY: {
       type: 'string',
       required: false,
@@ -458,6 +464,8 @@ function validateApiKeyFormat(provider, apiKey) {
     return apiKey.startsWith('sk-or-') && apiKey.length >= 40;
   case 'abliteration':
     return apiKey.startsWith('ak_') && apiKey.length > 10;
+  case 'morse':
+    return apiKey.startsWith('sk_morse_') && apiKey.length > 10;
   default:
     return apiKey.length >= 10; // Basic minimum length check
   }
@@ -736,7 +744,7 @@ export async function loadConfig() {
 
     if (availableKeys.length === 0 && !hasVertexAI && !hasSdkProvider) {
       errors.push(
-        'At least one API key must be configured: OPENAI_API_KEY, XAI_API_KEY, GOOGLE_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY, MISTRAL_API_KEY, DEEPSEEK_API_KEY, OPENROUTER_API_KEY, ABLITERATION_API_KEY, TYPESAFE_API_KEY, or CLOUDFLARE_ACCOUNT_ID with CLOUDFLARE_API_TOKEN. Alternatively, configure Google Vertex AI or use an SDK-based provider (codex, claude, copilot) or the Antigravity CLI (gemini-cli).',
+        'At least one API key must be configured: OPENAI_API_KEY, XAI_API_KEY, GOOGLE_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY, MISTRAL_API_KEY, DEEPSEEK_API_KEY, OPENROUTER_API_KEY, ABLITERATION_API_KEY, MORSE_API_KEY, TYPESAFE_API_KEY, or CLOUDFLARE_ACCOUNT_ID with CLOUDFLARE_API_TOKEN. Alternatively, configure Google Vertex AI or use an SDK-based provider (codex, claude, copilot) or the Antigravity CLI (gemini-cli).',
       );
     }
 
