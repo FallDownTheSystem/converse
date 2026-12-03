@@ -5,6 +5,13 @@ All notable changes to the Converse MCP Server project will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.13.5](https://github.com/FallDownTheSystem/converse/compare/v4.13.4...v4.13.5) (2026-12-03)
+
+
+### Dependencies
+
+* **deps:** bump the npm-security group across 1 directory with 3 updates ([#162](https://github.com/FallDownTheSystem/converse/issues/162)) ([35686be](https://github.com/FallDownTheSystem/converse/commit/35686be5b1c263efec0c7f22d965abee149bd5b7))
+
 ## [4.13.4](https://github.com/FallDownTheSystem/converse/compare/v4.13.3...v4.13.4) (2026-11-30)
 
 
