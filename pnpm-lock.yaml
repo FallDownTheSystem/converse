@@ -24,8 +24,8 @@ importers:
         specifier: ^2.0.4
         version: 2.0.4
       '@mistralai/mistralai':
-        specifier: ^3.5.0
-        version: 3.5.0(@opentelemetry/api@1.9.1)
+        specifier: ^4.0.0
+        version: 4.0.0(@opentelemetry/api@1.9.1)
       '@modelcontextprotocol/node':
         specifier: ^2.1.2
         version: 2.1.2(@modelcontextprotocol/server@2.4.0)
@@ -447,8 +447,8 @@ packages:
     resolution: {integrity: sha512-eDnL2Dxutjsvno13t8i89ShZu3M/hCuyCpzE5j09vJp1rwSkcusMdLUuJhKOyVgJXZwDqoFKrwMmKLtbuUtsxg==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
-  '@mistralai/mistralai@3.5.0':
-    resolution: {integrity: sha512-8nwJc1lySdkEWETw1Y4jOCAfFkzWQecZ12L3DYs+87G0/KcG+k/+r/CWLHPj8zL2vNigj8SCZQDRM9/ZoUaD0g==}
+  '@mistralai/mistralai@4.0.0':
+    resolution: {integrity: sha512-68YEU/am+MvpXeEbgGm7y38K8v1apjKmvA2KGqcYCLMEqAF/nDC8CMp5dWJhYsVrFzqSEUugk4NlQKPalb1GDQ==}
     peerDependencies:
       '@aws-sdk/client-s3': ^3.300.0
       '@azure/identity': ^4.0.0
@@ -2054,7 +2054,7 @@ snapshots:
       '@microsoft/copilot-sdk-win32-arm64': 2.0.4
       '@microsoft/copilot-sdk-win32-x64': 2.0.4
 
-  '@mistralai/mistralai@3.5.0(@opentelemetry/api@1.9.1)':
+  '@mistralai/mistralai@4.0.0(@opentelemetry/api@1.9.1)':
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.2(zod@4.6.7)
       '@opentelemetry/semantic-conventions': 1.43.0
