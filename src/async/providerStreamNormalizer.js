@@ -9,7 +9,7 @@
  * - error: Error event with recovery information
  *
  * This normalizer enables seamless provider switching and uniform async processing
- * across all supported LLM providers (OpenAI, Google, XAI, Anthropic, Mistral, DeepSeek, OpenRouter, Abliteration).
+ * across all supported LLM providers (OpenAI, Google, XAI, Anthropic, Mistral, DeepSeek, OpenRouter, Abliteration, Morse).
  */
 
 import { debugLog, debugError } from '../utils/console.js';
@@ -45,6 +45,8 @@ class ProviderStreamNormalizer {
       openrouter: this.normalizeOpenRouterStream.bind(this),
       abliteration: (stream, context) =>
         this.normalizeChatCompletionsStream(stream, context, 'abliteration'),
+      morse: (stream, context) =>
+        this.normalizeChatCompletionsStream(stream, context, 'morse'),
       codex: this.normalizeCodexStream.bind(this),
       copilot: this.normalizePassthroughStream.bind(this),
       claude: this.normalizePassthroughStream.bind(this),
@@ -511,7 +513,7 @@ class ProviderStreamNormalizer {
 
   /**
    * Normalize the event stream of a provider built on the shared
-   * OpenAI-compatible Chat Completions base (DeepSeek, Abliteration), where
+   * OpenAI-compatible Chat Completions base (DeepSeek, Abliteration, Morse), where
    * streamed `reasoning_content` arrives as separate thinking events.
    */
   async *normalizeChatCompletionsStream(stream, context, provider) {

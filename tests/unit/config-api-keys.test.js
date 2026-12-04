@@ -19,6 +19,7 @@ describe('Configuration API Key Validation', () => {
     'DEEPSEEK_API_KEY',
     'OPENROUTER_API_KEY',
     'ABLITERATION_API_KEY',
+    'MORSE_API_KEY',
   ];
 
   beforeEach(() => {
@@ -58,6 +59,11 @@ describe('Configuration API Key Validation', () => {
       envVar: 'ABLITERATION_API_KEY',
       value: 'sk-wrong-prefix-for-abliteration-but-long-enough',
       expectedError: /Invalid API key format for ABLITERATION_API_KEY/,
+    },
+    {
+      envVar: 'MORSE_API_KEY',
+      value: 'sk-wrong-prefix-for-morse-but-long-enough',
+      expectedError: /Invalid API key format for MORSE_API_KEY/,
     },
     {
       envVar: 'GOOGLE_API_KEY',

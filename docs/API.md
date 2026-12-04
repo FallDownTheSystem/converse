@@ -610,6 +610,18 @@ Any other model works via its full `provider/model` slug (e.g. `anthropic/claude
 
 All three are uncensored ("abliterated") reasoning models using Abliteration's OpenAI-compatible Chat Completions API at `https://api.abliteration.ai/v1`. Get an API key at [abliteration.ai/console/api-keys](https://abliteration.ai/console/api-keys); docs: [docs.abliteration.ai](https://docs.abliteration.ai). Route with the `abliteration:` namespace (canonical) or `ablit:`. All reason by default and return `reasoning_content`, streamed as thinking. `reasoning_effort` is clamped to each model's supported levels: large-v2 runs `low`/`high`/`max` and cannot disable reasoning (`none`/`minimal`/`low` → `low`, `medium`/`high` → `high`, `xhigh`/`max` → `max`); large runs `high`/`max` and can disable (`none` → `none`, `minimal`–`high` → `high`, `xhigh`/`max` → `max`); base accepts every level, with `none` disabling reasoning. Only `abliterated-model` accepts images; image requests to the text-only large models are rejected before sending. Web search is not supported.
 
+### Morse Models
+
+| Model | Aliases | Context | Output | Notes |
+|-------|---------|---------|--------|-------|
+| `deepseek/deepseek-v4.1-flash` | `morse-flash` | 1M | 1,000,000 | Default; reasoning, image input |
+| `z-ai/glm-5.3` | `morse-glm` | 1M | 1,048,575 | Reasoning, text-only |
+| `moonshotai/kimi-k3.1-pro` | `morse-kimi` | 1M | 1,048,576 | Reasoning, image input |
+| `qwen/qwen3-coder` | `morse-coder` | 256K | 65,536 | Coding, text-only, no reasoning |
+| `deepseek-ai/deepseek-v4.1-flash-uncensored` | `morse-uncensored` | 1M | 65,536 | Uncensored; reasoning, image input |
+
+Morse serves open-weight models with zero data retention through its OpenAI-compatible Chat Completions API at `https://inference.trymorse.ai/v1`. Get an API key at [console.trymorse.ai](https://console.trymorse.ai); docs: [trymorse.ai/inference/docs](https://trymorse.ai/inference/docs). Route with the `morse:` namespace; model IDs keep their `vendor/model` form, so `morse:` keeps a slug off OpenRouter. Reasoning models return `reasoning_content`, streamed as thinking. `reasoning_effort` is clamped to each model's supported levels: DeepSeek V4.1 Flash, Kimi K3.1 Pro and the uncensored model run `none`/`low`/`high`/`max` (`minimal` → `low`, `medium` → `high`, `xhigh` → `max`); GLM 5.3 runs `low`/`high`/`max` and cannot disable reasoning (`none`/`minimal` → `low`, `medium` → `high`, `xhigh` → `max`). Image requests to the text-only models are rejected before sending. Web search is not supported.
+
 ### Codex (agentic, local)
 
 **Codex** is an agentic coding assistant with direct filesystem access:
@@ -678,9 +690,9 @@ Reach these only with the `copilot:` namespace (also `github-copilot:`, `copilot
 Every entry in `models` takes one of four forms:
 
 - **`auto`** — the first available provider's default model.
-- **`provider`** — that provider's default model (hardcoded, or `<PROVIDER>_DEFAULT_MODEL`). Namespaces: `codex`; `gemini`/`agy`/`antigravity`/`gemini-cli` (Antigravity CLI); `claude`/`claude-code`/`claude-sdk` (Claude Agent SDK); `copilot`/`github-copilot`/`copilot-sdk`; `openai`; `google`; `xai`; `anthropic`; `mistral`; `deepseek`; `openrouter`; `abliteration`; `ablit`.
+- **`provider`** — that provider's default model (hardcoded, or `<PROVIDER>_DEFAULT_MODEL`). Namespaces: `codex`; `gemini`/`agy`/`antigravity`/`gemini-cli` (Antigravity CLI); `claude`/`claude-code`/`claude-sdk` (Claude Agent SDK); `copilot`/`github-copilot`/`copilot-sdk`; `openai`; `google`; `xai`; `anthropic`; `mistral`; `deepseek`; `openrouter`; `abliteration`; `ablit`; `morse`.
 - **`provider:model`** — that model on that provider only; the model must be in that provider's list.
-- **Bare `model`** — the first provider, in the order `codex`, `gemini-cli`, `claude`, `openai`, `google`, `xai`, `anthropic`, `mistral`, `deepseek`, `openrouter`, `abliteration`, whose list contains the ID or alias and that is set up (API key for API providers; SDK plus login for Codex and the Claude Agent SDK; the `agy` binary for Antigravity). On an authentication or availability error, the next set-up provider serving **the same model** takes over; a provider whose alias points at a different model is never substituted (bare `flash` is Gemini 3.8 Flash on Antigravity and Gemini 2.5 Flash on the Google API). Copilot never serves bare names.
+- **Bare `model`** — the first provider, in the order `codex`, `gemini-cli`, `claude`, `openai`, `google`, `xai`, `anthropic`, `mistral`, `deepseek`, `openrouter`, `abliteration`, `morse`, whose list contains the ID or alias and that is set up (API key for API providers; SDK plus login for Codex and the Claude Agent SDK; the `agy` binary for Antigravity). On an authentication or availability error, the next set-up provider serving **the same model** takes over; a provider whose alias points at a different model is never substituted (bare `flash` is Gemini 3.8 Flash on Antigravity and Gemini 2.5 Flash on the Google API). Copilot never serves bare names.
 
 **Unknown names are rejected**, never forwarded: the error lists up to three close matches, e.g. `Unknown model "gtp-6-luna". Did you mean: gpt-6-luna, copilot:gpt-6-luna, gpt-5.6-luna?` or `Unknown openai model "spark" in "openai:spark". Did you mean: codex:spark?`. The exception is OpenRouter: a full `vendor/model` slug (bare or `openrouter:`) is validated against OpenRouter's live catalog.
 
@@ -697,6 +709,7 @@ Every entry in `models` takes one of four forms:
 "z-ai/glm-5.2"             // OpenRouter (full slug)
 "z-ai/glm-5.2:online"      // OpenRouter with web search opt-in
 "ablit"                    // Abliteration (-> abliterated-model-large-v2)
+"morse:z-ai/glm-5.3"       // Morse only
 "fable"                    // Claude Agent SDK (-> claude-fable-5-2), else Anthropic API
 "opus"                     // Claude Agent SDK (-> claude-opus-5-5), else Anthropic API
 "anthropic:opus"           // Anthropic API only
@@ -713,7 +726,7 @@ Every entry in `models` takes one of four forms:
 - **chat mode**: `["auto"]` selects the first available provider and uses its default model, with failover to the next provider on error.
 - **consensus mode**: `["auto"]` expands to the first 3 available providers.
 
-Provider auto-selection priority (subscription-based CLI/SDK providers first, then API-key providers): `codex`, `gemini-cli`, `claude`, `copilot`, `openai`, `google`, `xai`, `anthropic`, `mistral`, `deepseek`, `openrouter`, `abliteration`.
+Provider auto-selection priority (subscription-based CLI/SDK providers first, then API-key providers): `codex`, `gemini-cli`, `claude`, `copilot`, `openai`, `google`, `xai`, `anthropic`, `mistral`, `deepseek`, `openrouter`, `abliteration`, `morse`.
 
 ## Configuration
 
@@ -762,6 +775,7 @@ MISTRAL_DEFAULT_MODEL=mistral-medium-3-5
 DEEPSEEK_DEFAULT_MODEL=deepseek-v4-pro
 OPENROUTER_DEFAULT_MODEL=z-ai/glm-5.2        # any vendor/model slug is accepted
 ABLITERATION_DEFAULT_MODEL=abliterated-model-large-v2
+MORSE_DEFAULT_MODEL=deepseek/deepseek-v4.1-flash
 ```
 
 ## Context Processing
@@ -901,6 +915,7 @@ MISTRAL_API_KEY=...
 DEEPSEEK_API_KEY=...
 OPENROUTER_API_KEY=sk-or-...
 ABLITERATION_API_KEY=ak_...
+MORSE_API_KEY=sk_morse_...
 TYPESAFE_API_KEY=...            # decide tool only
 CLOUDFLARE_ACCOUNT_ID=...       # decide tool only (Clef), with CLOUDFLARE_API_TOKEN
 CLOUDFLARE_API_TOKEN=...

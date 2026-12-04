@@ -375,6 +375,7 @@ export function generateHelpContent(config = null) {
     deepseek: providers.deepseek?.getSupportedModels() || {},
     openrouter: providers.openrouter?.getSupportedModels() || {},
     abliteration: providers.abliteration?.getSupportedModels() || {},
+    morse: providers.morse?.getSupportedModels() || {},
     // CLI providers - use safeGetModels (may throw if CLI not installed)
     codex: safeGetModels(providers.codex, 'codex'),
     claude: safeGetModels(providers.claude, 'claude'),
@@ -489,6 +490,7 @@ ${formatProviderModels('Mistral', allModels.mistral)}
 ${formatProviderModels('DeepSeek', allModels.deepseek)}
 ${formatProviderModels('OpenRouter', allModels.openrouter)}
 ${formatProviderModels('Abliteration', allModels.abliteration)}
+${formatProviderModels('Morse', allModels.morse)}
 ${formatProviderModels('Codex', allModels.codex)}
 ${formatProviderModels('Claude CLI', allModels.claude)}
 ${formatProviderModels('Gemini (Antigravity CLI)', allModels['gemini-cli'])}

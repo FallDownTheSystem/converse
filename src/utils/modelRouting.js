@@ -41,6 +41,7 @@ export const PROVIDER_PRIORITY = [
   'deepseek',
   'openrouter',
   'abliteration',
+  'morse',
 ];
 
 /**
@@ -72,6 +73,7 @@ export const PROVIDER_NAMESPACES = {
   deepseek: ['deepseek'],
   openrouter: ['openrouter'],
   abliteration: ['abliteration', 'ablit'],
+  morse: ['morse'],
 };
 
 /**
@@ -92,6 +94,7 @@ export const DEFAULT_MODEL_ENV_VARS = {
   deepseek: 'DEEPSEEK_DEFAULT_MODEL',
   openrouter: 'OPENROUTER_DEFAULT_MODEL',
   abliteration: 'ABLITERATION_DEFAULT_MODEL',
+  morse: 'MORSE_DEFAULT_MODEL',
 };
 
 /**
@@ -587,6 +590,7 @@ const API_KEY_ENV_VARS = {
   deepseek: 'DEEPSEEK_API_KEY',
   openrouter: 'OPENROUTER_API_KEY',
   abliteration: 'ABLITERATION_API_KEY',
+  morse: 'MORSE_API_KEY',
 };
 
 const LOCAL_PROVIDER_SETUP_HINTS = {
