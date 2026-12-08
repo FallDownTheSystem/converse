@@ -18,6 +18,7 @@ import { geminiCliProvider } from './gemini-cli.js';
 import { claudeProvider } from './claude.js';
 import { copilotProvider } from './copilot.js';
 import { abliterationProvider } from './abliteration.js';
+import { morseProvider } from './morse.js';
 
 /**
  * Provider registry map
@@ -36,6 +37,7 @@ const providers = {
   deepseek: deepseekProvider,
   openrouter: openrouterProvider,
   abliteration: abliterationProvider,
+  morse: morseProvider,
   codex: codexProvider,
   claude: claudeProvider,
   copilot: copilotProvider,
