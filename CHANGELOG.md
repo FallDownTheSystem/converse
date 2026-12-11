@@ -5,6 +5,13 @@ All notable changes to the Converse MCP Server project will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.14.0](https://github.com/FallDownTheSystem/converse/compare/v4.13.8...v4.14.0) (2026-12-11)
+
+
+### Features
+
+* add GPT-6.3 Astra as the codex default and retire older Astra models ([b8f3bc6](https://github.com/FallDownTheSystem/converse/commit/b8f3bc68e2beaf8654a643b3e2b1df6af404a0f8))
+
 ## [4.13.8](https://github.com/FallDownTheSystem/converse/compare/v4.13.7...v4.13.8) (2026-12-11)
 
 
