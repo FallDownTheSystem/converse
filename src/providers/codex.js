@@ -29,20 +29,21 @@ import {
 /**
  * Models Codex can run, keyed by the slug passed to the CLI as --model. The
  * catalog key is the canonical model ID the router resolves to. The reasoning tiers are the ones each model's API accepts, verified
- * against the API's own rejection messages (gpt-6-astra and gpt-6.1-sol:
- * "Supported values are: 'low', 'medium', 'high', 'xhigh', and 'max'"; the
- * GPT-6 and GPT-5.6 Sol/Luna tiers accept 'none' as well). The GPT-6.2 tiers
- * come from the model pages, which state that the API rejects 'none'. The
+ * against the API's own rejection messages (gpt-6.1-sol: "Supported values
+ * are: 'low', 'medium', 'high', 'xhigh', and 'max'"; the GPT-6 and GPT-5.6
+ * Sol/Luna tiers accept 'none' as well). The GPT-6.2 Sol and GPT-6.3 Astra
+ * tiers come from the model pages, which state that the API rejects 'none'. The
  * SDK's ModelReasoningEffort type is the union across models, so the backend
  * is the authority and requests are clamped per model.
  *
  * Bare tier names (sol, astra, luna) and the bare generation (gpt-6) point at the
  * current release of each tier; older releases stay reachable by full slug.
  *
- * Codex also exposes 'ultra' above 'max', but that tier turns on automatic
- * sub-agent delegation — a change in how the run executes, not just how deep
- * it reasons — so it is deliberately absent from every supportedEfforts list
- * and nothing at the tool level can select it.
+ * Codex also exposes 'ultra' above 'max', and GPT-6.3 Astra adds
+ * 'persistent'. Ultra turns on automatic sub-agent delegation and persistent
+ * lets one request run for hours or days — changes in how the run executes,
+ * not just how deep it reasons — so both are deliberately absent from every
+ * supportedEfforts list and nothing at the tool level can select them.
  */
 const ALL_EFFORTS = ['none', 'low', 'medium', 'high', 'xhigh', 'max'];
 const NO_NONE_EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
@@ -64,8 +65,8 @@ function codexModel(slug, friendlyName, { aliases, contextWindow = 272000, suppo
 }
 
 const SUPPORTED_MODELS = {
-  'gpt-6.2-astra': codexModel('gpt-6.2-astra', 'GPT-6.2 Astra', {
-    aliases: ['astra', 'gpt6.2-astra'],
+  'gpt-6.3-astra': codexModel('gpt-6.3-astra', 'GPT-6.3 Astra', {
+    aliases: ['astra', 'gpt-6.3', 'gpt6.3', 'gpt6.3-astra'],
     supportedEfforts: NO_NONE_EFFORTS,
   }),
   'gpt-6.2-sol': codexModel('gpt-6.2-sol', 'GPT-6.2 Sol', {
@@ -82,10 +83,6 @@ const SUPPORTED_MODELS = {
   }),
   'gpt-6-luna': codexModel('gpt-6-luna', 'GPT-6 Luna', {
     aliases: ['luna', 'gpt6-luna'],
-  }),
-  'gpt-6-astra': codexModel('gpt-6-astra', 'GPT-6 Astra', {
-    aliases: ['gpt6-astra'],
-    supportedEfforts: NO_NONE_EFFORTS,
   }),
   'gpt-5.6-sol': codexModel('gpt-5.6-sol', 'GPT-5.6 Sol', {
     aliases: ['gpt-5.6', 'gpt5.6', 'gpt5.6-sol', 'gpt-5.6-codex'],
@@ -107,7 +104,7 @@ const SUPPORTED_MODELS = {
   }),
 };
 
-const DEFAULT_MODEL = 'gpt-6.2-astra';
+const DEFAULT_MODEL = 'gpt-6.3-astra';
 
 /**
  * Custom error class for Codex provider errors

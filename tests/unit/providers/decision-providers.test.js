@@ -141,7 +141,7 @@ describe('resolveDecisionModel', () => {
     expect(resolveDecisionModel('cloudflare:jev-latest', all).error).toContain('Cloudflare does not serve');
     expect(resolveDecisionModel('mystery:jev', all).error).toContain('Unknown decision provider');
     expect(resolveDecisionModel('openrouter:jev-preview', both).error).toContain('does not serve');
-    const chatModel = resolveDecisionModel('gpt-6-astra', both);
+    const chatModel = resolveDecisionModel('gpt-6.3-astra', both);
     expect(chatModel.status).toBe('unknown');
     expect(chatModel.error).toContain('jev-latest');
   });

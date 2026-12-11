@@ -43,9 +43,9 @@ const SUPPORTED_MODELS = {
     description: 'OpenAI GPT-6.2 Sol via Copilot subscription',
     aliases: ['gpt-6', 'gpt-6.2', 'gpt-5', 'gpt', 'codex', 'sol'],
   },
-  'gpt-6.2-astra': {
-    modelName: 'gpt-6.2-astra',
-    friendlyName: 'GPT-6.2 Astra (via Copilot)',
+  'gpt-6.3-astra': {
+    modelName: 'gpt-6.3-astra',
+    friendlyName: 'GPT-6.3 Astra (via Copilot)',
     contextWindow: 1050000,
     maxOutputTokens: 32768,
     supportsStreaming: true,
@@ -53,8 +53,8 @@ const SUPPORTED_MODELS = {
     supportsWebSearch: false,
     supportsReasoningEffort: true,
     timeout: 1800000,
-    description: 'OpenAI GPT-6.2 Astra via Copilot subscription',
-    aliases: ['astra'],
+    description: 'OpenAI GPT-6.3 Astra via Copilot subscription',
+    aliases: ['astra', 'gpt-6.3'],
   },
   'gpt-6.1-sol': {
     modelName: 'gpt-6.1-sol',

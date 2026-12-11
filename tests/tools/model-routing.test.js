@@ -61,7 +61,7 @@ describe('Model Routing', () => {
   describe('defaults', () => {
     it('uses each provider\'s hardcoded default', () => {
       const providers = providersWith();
-      expect(getDefaultModelForProvider('codex', providers, {})).toBe('gpt-6.2-astra');
+      expect(getDefaultModelForProvider('codex', providers, {})).toBe('gpt-6.3-astra');
       expect(getDefaultModelForProvider('claude', providers, {})).toBe('claude-fable-5-2');
       expect(getDefaultModelForProvider('gemini-cli', providers, {})).toBe('gemini-4-neon');
       expect(getDefaultModelForProvider('copilot', providers, {})).toBe('gpt-6.2-sol');
@@ -83,7 +83,7 @@ describe('Model Routing', () => {
     it('resolves a bare provider name to its default model', () => {
       const r = route('codex');
       expect(r.status).toBe('ok');
-      expect(candidatesOf(r)).toEqual(['codex:gpt-6.2-astra']);
+      expect(candidatesOf(r)).toEqual(['codex:gpt-6.3-astra']);
       expect(candidatesOf(route('gemini'))).toEqual(['gemini-cli:gemini-4-neon']);
       expect(candidatesOf(route('openai'))).toEqual(['openai:gpt-6.2-sol']);
     });
@@ -103,7 +103,7 @@ describe('Model Routing', () => {
         candidatesOf(
           route('codex', {}, { providers: { codexmodel: 'luna', codexdefaultmodel: 'astra' } }),
         ),
-      ).toEqual(['codex:gpt-6.2-astra']);
+      ).toEqual(['codex:gpt-6.3-astra']);
       expect(
         candidatesOf(route('copilot', {}, { providers: { copilotmodel: 'sonnet' } })),
       ).toEqual(['copilot:claude-sonnet-5.5']);
@@ -111,10 +111,10 @@ describe('Model Routing', () => {
 
     it('rejects an override that is not in the provider catalog, with suggestions', () => {
       const errors = validateDefaultModelOverrides(registry, {
-        providers: { codexdefaultmodel: 'gpt-6-astr', openaidefaultmodel: 'gpt6' },
+        providers: { codexdefaultmodel: 'gpt-6.3-astr', openaidefaultmodel: 'gpt6' },
       });
       expect(errors).toEqual([
-        'CODEX_DEFAULT_MODEL="gpt-6-astr" is not a codex model. Did you mean: gpt-6-astra, gpt-6.2-astra, gpt-6-sol?',
+        'CODEX_DEFAULT_MODEL="gpt-6.3-astr" is not a codex model. Did you mean: gpt-6.3-astra, gpt-6.2-sol, gpt-6.1-sol?',
       ]);
     });
 
@@ -128,7 +128,7 @@ describe('Model Routing', () => {
 
     it('expands auto into namespaced default specs in priority order', () => {
       expect(getAutoModelSpecs(providersWith(), {}, { limit: 3 })).toEqual([
-        'codex:gpt-6.2-astra',
+        'codex:gpt-6.3-astra',
         'gemini:gemini-4-neon',
         'claude:claude-fable-5-2',
       ]);
@@ -137,10 +137,9 @@ describe('Model Routing', () => {
 
   describe('namespaced specs', () => {
     it('pins the model to the named provider', () => {
-      expect(candidatesOf(route('codex:astra'))).toEqual(['codex:gpt-6.2-astra']);
-      expect(candidatesOf(route('openai:gpt-6.2-astra'))).toEqual(['openai:gpt-6.2-astra']);
-      expect(candidatesOf(route('openai:gpt-6-astra'))).toEqual(['openai:gpt-6-astra']);
-      expect(candidatesOf(route('copilot:astra'))).toEqual(['copilot:gpt-6.2-astra']);
+      expect(candidatesOf(route('codex:astra'))).toEqual(['codex:gpt-6.3-astra']);
+      expect(candidatesOf(route('openai:gpt-6.3-astra'))).toEqual(['openai:gpt-6.3-astra']);
+      expect(candidatesOf(route('copilot:astra'))).toEqual(['copilot:gpt-6.3-astra']);
       expect(candidatesOf(route('gemini:pro'))).toEqual(['gemini-cli:gemini-4-neon']);
       expect(candidatesOf(route('agy:flash'))).toEqual(['gemini-cli:gemini-3.8-flash']);
       expect(candidatesOf(route('claude:fable'))).toEqual(['claude:claude-fable-5-2']);
@@ -148,7 +147,7 @@ describe('Model Routing', () => {
     });
 
     it('is case-insensitive in namespace and model', () => {
-      expect(candidatesOf(route('CODEX:Astra'))).toEqual(['codex:gpt-6.2-astra']);
+      expect(candidatesOf(route('CODEX:Astra'))).toEqual(['codex:gpt-6.3-astra']);
     });
 
     it('resolves every catalog ID and alias of every provider to that entry', () => {
@@ -175,12 +174,12 @@ describe('Model Routing', () => {
 
   describe('bare model names', () => {
     it('prefers local providers and lists same-model failover candidates', () => {
-      const r = route('gpt-6.2-astra');
+      const r = route('gpt-6.3-astra');
       expect(r.status).toBe('ok');
-      expect(candidatesOf(r)).toEqual(['codex:gpt-6.2-astra', 'openai:gpt-6.2-astra']);
-      expect(candidatesOf(route('astra'))).toEqual(['codex:gpt-6.2-astra', 'openai:gpt-6.2-astra']);
+      expect(candidatesOf(r)).toEqual(['codex:gpt-6.3-astra', 'openai:gpt-6.3-astra']);
+      expect(candidatesOf(route('astra'))).toEqual(['codex:gpt-6.3-astra', 'openai:gpt-6.3-astra']);
       expect(candidatesOf(route('sol'))).toEqual(['codex:gpt-6.2-sol', 'openai:gpt-6.2-sol']);
-      expect(candidatesOf(route('gpt-6-astra'))).toEqual(['codex:gpt-6-astra', 'openai:gpt-6-astra']);
+      expect(candidatesOf(route('gpt-6.3'))).toEqual(['codex:gpt-6.3-astra', 'openai:gpt-6.3-astra']);
       expect(candidatesOf(route('opus'))).toEqual([
         'claude:claude-opus-5-5',
         'anthropic:claude-opus-5-5',
@@ -212,8 +211,8 @@ describe('Model Routing', () => {
     });
 
     it('skips unavailable providers', () => {
-      expect(candidatesOf(route('gpt-6-astra', { unavailable: ['codex'] }))).toEqual([
-        'openai:gpt-6-astra',
+      expect(candidatesOf(route('gpt-6.3-astra', { unavailable: ['codex'] }))).toEqual([
+        'openai:gpt-6.3-astra',
       ]);
     });
 
@@ -226,7 +225,7 @@ describe('Model Routing', () => {
     });
 
     it('explains which providers serve a model when none is available', () => {
-      const r = route('gpt-6-astra', { unavailable: ['codex', 'openai'] });
+      const r = route('gpt-6.3-astra', { unavailable: ['codex', 'openai'] });
       expect(r.status).toBe('unavailable');
       expect(r.error).toContain('served by codex, openai');
       expect(r.error).toContain('OPENAI_API_KEY');
@@ -242,10 +241,10 @@ describe('Model Routing', () => {
 
   describe('unknown names', () => {
     it('suggests the closest bare model, one name per model', () => {
-      const r = route('gtp-6-astra');
+      const r = route('gtp-6.3-astra');
       expect(r.status).toBe('unknown');
       expect(r.error).toBe(
-        'Unknown model "gtp-6-astra". Did you mean: gpt-6-astra, gpt-6.2-astra, copilot:gpt-6.2-astra?',
+        'Unknown model "gtp-6.3-astra". Did you mean: gpt-6.3-astra, copilot:gpt-6.3-astra?',
       );
     });
 
@@ -260,7 +259,13 @@ describe('Model Routing', () => {
     });
 
     it('suggests close models within a namespace', () => {
-      expect(route('codex:gpt-6-astr').error).toContain('codex:gpt-6-astra');
+      expect(route('codex:gpt-6.3-astr').error).toContain('codex:gpt-6.3-astra');
+    });
+
+    it('no longer knows the retired Astra releases', () => {
+      for (const spec of ['gpt-6.2-astra', 'gpt-6-astra', 'openai:gpt-6.2-astra', 'codex:gpt-6-astra', 'copilot:gpt-6.2-astra']) {
+        expect(route(spec).status).toBe('unknown');
+      }
     });
 
     it('offers nothing when nothing is close', () => {

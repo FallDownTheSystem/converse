@@ -92,11 +92,12 @@ describe('OpenAI Provider', () => {
       expect('gpt-5.4' in models).toBe(true);
       expect('gpt-5.4-pro' in models).toBe(true);
       expect('gpt-6.2-sol' in models).toBe(true);
-      expect('gpt-6.2-astra' in models).toBe(true);
+      expect('gpt-6.3-astra' in models).toBe(true);
       expect('gpt-6.1-sol' in models).toBe(true);
       expect('gpt-6-sol' in models).toBe(true);
       expect('gpt-6-luna' in models).toBe(true);
-      expect('gpt-6-astra' in models).toBe(true);
+      expect('gpt-6.2-astra' in models).toBe(false);
+      expect('gpt-6-astra' in models).toBe(false);
       expect('gpt-5.6-sol' in models).toBe(true);
       expect('gpt-5.6-terra' in models).toBe(true);
       expect('gpt-5.6-luna' in models).toBe(true);
@@ -105,7 +106,7 @@ describe('OpenAI Provider', () => {
     it('should describe the GPT-6 tiers per the OpenAI model pages', () => {
       const models = openaiProvider.getSupportedModels();
       for (const id of [
-        'gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6.1-sol', 'gpt-6-sol', 'gpt-6-luna', 'gpt-6-astra',
+        'gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6.1-sol', 'gpt-6-sol', 'gpt-6-luna',
       ]) {
         expect(models[id].contextWindow).toBe(1050000);
         expect(models[id].maxOutputTokens).toBe(128000);
@@ -120,13 +121,10 @@ describe('OpenAI Provider', () => {
       expect(models['gpt-6-luna'].supportedEfforts).toEqual(
         models['gpt-6-sol'].supportedEfforts,
       );
-      expect(models['gpt-6-astra'].supportedEfforts).toEqual([
-        'low', 'medium', 'high', 'xhigh', 'max',
-      ]);
-      for (const id of ['gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6.1-sol']) {
-        expect(models[id].supportedEfforts).toEqual(
-          models['gpt-6-astra'].supportedEfforts,
-        );
+      for (const id of ['gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6.1-sol']) {
+        expect(models[id].supportedEfforts).toEqual([
+          'low', 'medium', 'high', 'xhigh', 'max',
+        ]);
       }
     });
 
@@ -222,10 +220,9 @@ describe('OpenAI Provider', () => {
     it('should resolve GPT-6 tier aliases', () => {
       expect(openaiProvider.getModelConfig('luna').modelName).toBe('gpt-6-luna');
       expect(openaiProvider.getModelConfig('gpt6-luna').modelName).toBe('gpt-6-luna');
-      expect(openaiProvider.getModelConfig('astra').modelName).toBe('gpt-6.2-astra');
-      expect(openaiProvider.getModelConfig('gpt6.2-astra').modelName).toBe('gpt-6.2-astra');
-      expect(openaiProvider.getModelConfig('GPT-6-Astra').modelName).toBe('gpt-6-astra');
-      expect(openaiProvider.getModelConfig('gpt6-astra').modelName).toBe('gpt-6-astra');
+      expect(openaiProvider.getModelConfig('astra').modelName).toBe('gpt-6.3-astra');
+      expect(openaiProvider.getModelConfig('gpt6.3-astra').modelName).toBe('gpt-6.3-astra');
+      expect(openaiProvider.getModelConfig('GPT-6.3').modelName).toBe('gpt-6.3-astra');
     });
 
     it('should keep the GPT-5.6 tiers reachable by versioned names', () => {
@@ -440,8 +437,8 @@ describe('OpenAI Provider', () => {
       ['gpt-6-sol', 'max', 'max'],
       ['gpt-6-luna', 'none', 'none'],
       ['gpt-6-luna', 'xhigh', 'xhigh'],
-      ['gpt-6-astra', 'none', 'low'],
-      ['gpt-6-astra', 'max', 'max'],
+      ['gpt-6.3-astra', 'none', 'low'],
+      ['gpt-6.3-astra', 'max', 'max'],
       // GPT-5.6 accepts the whole ladder except minimal
       ['gpt-5.6-sol', 'none', 'none'],
       ['gpt-5.6-sol', 'minimal', 'low'],
@@ -470,6 +467,8 @@ describe('OpenAI Provider', () => {
       ['gpt-6-sol-2026-09-22', 'minimal', 'low'],
       ['gpt-6-luna-2026-09-22', 'max', 'max'],
       ['gpt-6-astra-2026-09-03', 'none', 'low'],
+      ['gpt-6.3-astra-2026-12-11', 'none', 'low'],
+      ['gpt-6.3-astra-2026-12-11', 'max', 'max'],
       ['gpt-5.6-2026-09-01', 'minimal', 'low'],
       ['gpt-5.6-2026-09-01', 'max', 'max'],
       ['gpt-5.2-pro', 'xhigh', 'high'],

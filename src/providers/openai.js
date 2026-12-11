@@ -11,8 +11,8 @@ import { clampReasoningEffort } from '../utils/reasoningEffort.js';
 
 // Values each family accepts for reasoning effort, per the model pages at
 // developers.openai.com/api/docs/models. The GPT-6 Sol/Luna tiers and the
-// GPT-5.6 family take the whole ladder; GPT-6 Astra, GPT-6.1 Sol and the
-// GPT-6.2 models have no 'none'; the GPT-5.4 tier stops at 'xhigh'; the original GPT-5 minis kept
+// GPT-5.6 family take the whole ladder; the Astra tier, GPT-6.1 Sol and the
+// GPT-6.2 Sol have no 'none'; the GPT-5.4 tier stops at 'xhigh'; the original GPT-5 minis kept
 // 'minimal' but never gained 'xhigh'; the o-series predates both ends of the
 // ladder; GPT-5.4 Pro starts at 'medium'. Models without a list are passed the
 // requested value unchanged, except uncatalogued GPT-5 Pro snapshots, which
@@ -59,9 +59,9 @@ const SUPPORTED_MODELS = {
       'gpt 6.2 sol',
     ],
   },
-  'gpt-6.2-astra': {
-    modelName: 'gpt-6.2-astra',
-    friendlyName: 'OpenAI (GPT-6.2 Astra)',
+  'gpt-6.3-astra': {
+    modelName: 'gpt-6.3-astra',
+    friendlyName: 'OpenAI (GPT-6.3 Astra)',
     contextWindow: 1050000,
     maxOutputTokens: 128000,
     supportsStreaming: true,
@@ -71,8 +71,16 @@ const SUPPORTED_MODELS = {
     supportedEfforts: NO_NONE_EFFORT_TIERS,
     timeout: 10800000, // 3 hours
     description:
-      'Frontier GPT-6 flagship (1M context, 128K output) - Maximum intelligence for the hardest end-to-end work (EXPENSIVE: 4x Sol)',
-    aliases: ['astra', 'gpt6.2-astra', 'gpt-6.2astra', 'gpt 6.2 astra'],
+      'Frontier GPT-6 flagship (1M context, 128K output) - Maximum intelligence for the hardest coding, visual design and research work (EXPENSIVE: 4x Sol)',
+    aliases: [
+      'astra',
+      'gpt-6.3',
+      'gpt6.3',
+      'gpt 6.3',
+      'gpt6.3-astra',
+      'gpt-6.3astra',
+      'gpt 6.3 astra',
+    ],
   },
   'gpt-6.1-sol': {
     modelName: 'gpt-6.1-sol',
@@ -118,21 +126,6 @@ const SUPPORTED_MODELS = {
     description:
       'Most efficient GPT-6 (1M context, 128K output) - Focused, high-volume tasks',
     aliases: ['luna', 'gpt6-luna', 'gpt-6luna', 'gpt 6 luna'],
-  },
-  'gpt-6-astra': {
-    modelName: 'gpt-6-astra',
-    friendlyName: 'OpenAI (GPT-6 Astra)',
-    contextWindow: 1050000,
-    maxOutputTokens: 128000,
-    supportsStreaming: true,
-    supportsImages: true,
-    supportsWebSearch: true,
-    supportsResponsesAPI: true,
-    supportedEfforts: NO_NONE_EFFORT_TIERS,
-    timeout: 10800000, // 3 hours
-    description:
-      'Previous GPT-6 Astra (1M context, 128K output) - Reachable by versioned name only (EXPENSIVE: 5x Sol)',
-    aliases: ['gpt6-astra', 'gpt-6astra', 'gpt 6 astra'],
   },
   'gpt-5.6-sol': {
     modelName: 'gpt-5.6-sol',
@@ -471,7 +464,8 @@ function resolveReasoningEffort(resolvedModel, modelConfig, reasoningEffort) {
   if (
     resolvedModel.startsWith('gpt-6-astra') ||
     resolvedModel.startsWith('gpt-6.1-sol') ||
-    resolvedModel.startsWith('gpt-6.2')
+    resolvedModel.startsWith('gpt-6.2') ||
+    resolvedModel.startsWith('gpt-6.3')
   ) {
     return clampReasoningEffort(reasoningEffort, NO_NONE_EFFORT_TIERS);
   }

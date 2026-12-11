@@ -63,7 +63,7 @@ describe('Copilot Provider - Model Selection', () => {
       expect(resolveSessionModel('codex')).toBe('gpt-6.2-sol');
       expect(resolveSessionModel('sol')).toBe('gpt-6.2-sol');
       expect(resolveSessionModel('gpt-6.2')).toBe('gpt-6.2-sol');
-      expect(resolveSessionModel('astra')).toBe('gpt-6.2-astra');
+      expect(resolveSessionModel('astra')).toBe('gpt-6.3-astra');
       expect(resolveSessionModel('gpt-6.1')).toBe('gpt-6.1-sol');
       expect(resolveSessionModel('gpt-6-sol')).toBe('gpt-6-sol');
       expect(resolveSessionModel('luna')).toBe('gpt-6-luna');
@@ -199,7 +199,7 @@ describe('Copilot Provider - Model Selection', () => {
       expect(keys).toEqual(
         [
           'gpt-6.2-sol',
-          'gpt-6.2-astra',
+          'gpt-6.3-astra',
           'gpt-6.1-sol',
           'gpt-6-sol',
           'gpt-6-luna',
@@ -253,7 +253,7 @@ describe('Copilot Provider - Model Selection', () => {
     it('flags reasoning-effort support only on the GPT tiers', () => {
       const models = copilotProvider.getSupportedModels();
       expect(models['gpt-6.2-sol'].supportsReasoningEffort).toBe(true);
-      expect(models['gpt-6.2-astra'].supportsReasoningEffort).toBe(true);
+      expect(models['gpt-6.3-astra'].supportsReasoningEffort).toBe(true);
       expect(models['gpt-6.1-sol'].supportsReasoningEffort).toBe(true);
       expect(models['gpt-6-sol'].supportsReasoningEffort).toBe(true);
       expect(models['gpt-6-luna'].supportsReasoningEffort).toBe(true);
