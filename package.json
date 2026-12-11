@@ -93,11 +93,11 @@
     ".env.example"
   ],
   "dependencies": {
-    "@anthropic-ai/claude-agent-sdk": "^0.3.337",
-    "@anthropic-ai/sdk": "^1.17.0",
-    "@google/genai": "^3.7.0",
+    "@anthropic-ai/claude-agent-sdk": "^0.3.339",
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@google/genai": "^3.8.0",
     "@lydell/node-pty": "1.2.0-beta.18",
-    "@microsoft/copilot-sdk": "^2.0.8",
+    "@microsoft/copilot-sdk": "^2.0.9",
     "@mistralai/mistralai": "^4.1.0",
     "@modelcontextprotocol/node": "^2.1.2",
     "@modelcontextprotocol/server": "^2.4.0",
