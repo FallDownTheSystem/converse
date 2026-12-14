@@ -93,31 +93,31 @@
     ".env.example"
   ],
   "dependencies": {
-    "@anthropic-ai/claude-agent-sdk": "^0.3.339",
-    "@anthropic-ai/sdk": "^1.18.0",
-    "@google/genai": "^3.8.0",
+    "@anthropic-ai/claude-agent-sdk": "^0.3.346",
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@google/genai": "^3.9.0",
     "@lydell/node-pty": "1.2.0-beta.18",
-    "@microsoft/copilot-sdk": "^2.0.9",
+    "@microsoft/copilot-sdk": "^2.0.12",
     "@mistralai/mistralai": "^4.1.0",
     "@modelcontextprotocol/node": "^2.1.2",
-    "@modelcontextprotocol/server": "^2.4.0",
-    "@openai/codex-sdk": "^0.177.1",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "@openai/codex-sdk": "^0.177.4",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "lru-cache": "^11.5.4",
+    "lru-cache": "^11.6.0",
     "nanoid": "^6.0.2",
-    "openai": "^7.71.0",
+    "openai": "^7.74.0",
     "p-limit": "^7.3.3",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@vitest/coverage-v8": "^5.1.2",
     "cross-env": "^10.1.0",
-    "eslint": "^10.16.0",
-    "rimraf": "^6.1.4",
+    "eslint": "^10.17.0",
+    "rimraf": "^6.1.5",
     "vitest": "^5.1.2"
   }
 }
