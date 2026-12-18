@@ -5,6 +5,13 @@ All notable changes to the Converse MCP Server project will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.14.3](https://github.com/FallDownTheSystem/converse/compare/v4.14.2...v4.14.3) (2026-12-18)
+
+
+### Dependencies
+
+* **deps:** bump @lydell/node-pty from 1.2.0-beta.18 to 1.2.0-beta.19 ([#175](https://github.com/FallDownTheSystem/converse/issues/175)) ([d72290e](https://github.com/FallDownTheSystem/converse/commit/d72290e83eff1efcb80baf9bd42966711779957b))
+
 ## [4.14.2](https://github.com/FallDownTheSystem/converse/compare/v4.14.1...v4.14.2) (2026-12-18)
 
 
