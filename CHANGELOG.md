@@ -5,6 +5,13 @@ All notable changes to the Converse MCP Server project will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.14.4](https://github.com/FallDownTheSystem/converse/compare/v4.14.3...v4.14.4) (2026-12-21)
+
+
+### Dependencies
+
+* bump 13 minor/patch dependencies ([#178](https://github.com/FallDownTheSystem/converse/issues/178)) ([b2f09fc](https://github.com/FallDownTheSystem/converse/commit/b2f09fc933de4c6d03fe03261cbd963a21ef7a1a))
+
 ## [4.14.3](https://github.com/FallDownTheSystem/converse/compare/v4.14.2...v4.14.3) (2026-12-18)
 
 
