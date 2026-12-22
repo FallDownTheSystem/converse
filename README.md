@@ -278,14 +278,16 @@ SUMMARIZATION_MODEL=gpt-5-nano        # Default: gpt-5-nano
 
 ### Anthropic Models
 
-- **claude-opus-5-5** (default; aliases: `opus`, `opus-5.5`, `claude-opus`): Flagship Opus for complex agentic coding and deep reasoning; thinking always on, effort `low`–`max` (1M context, 128K output)
+- **claude-opus-5-6** (default; aliases: `opus`, `opus-5.6`, `claude-opus`): Flagship Opus for long-running agentic coding and knowledge work; thinking always on, effort `low`–`max`; needs 30-day data retention unless your organization is eligible for zero data retention (1M context, 128K output)
+- **claude-opus-5-5** (alias: `opus-5.5`): Previous Opus generation; thinking always on, effort `low`–`max` (1M context, 128K output)
 - **claude-fable-5-2** (aliases: `fable`, `claude-fable`, `fable-5.2`): Most capable model for demanding reasoning and long-horizon agentic work; needs 30-day data retention on the workspace (1M context, 128K output)
 - **claude-fable-5** (alias: `fable-5`): First Fable generation (1M context, 128K output)
-- **claude-opus-5** (alias: `opus-5`): Previous Opus generation (1M context, 128K output)
+- **claude-opus-5** (alias: `opus-5`): Earlier Opus generation (1M context, 128K output)
 - **claude-opus-4-8** / **claude-opus-4-7** / **claude-opus-4-6**: Earlier Opus generations with adaptive thinking (200K context, 1M via beta, 128K output)
 - **claude-opus-4-5** / **claude-opus-4-1**: Legacy Opus models with extended thinking (64K / 32K output)
-- **claude-sonnet-5-5** (aliases: `sonnet`, `sonnet-5.5`): Current Sonnet with adaptive thinking and effort (1M context, 128K output)
-- **claude-sonnet-4-6** (alias: `sonnet-4.6`): Previous Sonnet generation with adaptive thinking (64K output)
+- **claude-sonnet-5-6** (aliases: `sonnet`, `sonnet-5.6`, `claude-sonnet`): Current Sonnet; thinking always on, effort `low`–`max` (1M context, 128K output)
+- **claude-sonnet-5-5** (alias: `sonnet-5.5`): Previous Sonnet generation with adaptive thinking and effort (1M context, 128K output)
+- **claude-sonnet-4-6** (alias: `sonnet-4.6`): Earlier Sonnet generation with adaptive thinking (64K output)
 - **claude-haiku-5-5** (aliases: `haiku`, `haiku-5.5`): Current Haiku, fastest and cheapest Claude, with adaptive thinking and effort (1M context, 128K output)
 - **claude-haiku-4-5** (alias: `haiku-4.5`): Previous Haiku generation with extended thinking (64K output)
 
@@ -339,11 +341,11 @@ OpenAI Codex agentic coding assistant. `codex` uses its default model (GPT-6.3 A
 
 ### Claude Agent SDK Models
 
-Claude via the Claude Agent SDK. `claude` uses its default model (Fable 5.2, or `CLAUDE_DEFAULT_MODEL`); `claude:<model>` picks one:
+Claude via the Claude Agent SDK. `claude` uses its default model (Opus 5.6, or `CLAUDE_DEFAULT_MODEL`); `claude:<model>` picks one:
 
-- **claude-fable-5-2** (default; aliases: `fable`, `claude-fable`, `fable-5.2`), **claude-fable-5-1** (`fable-5.1`), **claude-fable-5** (`fable-5`)
-- **claude-opus-5-5** (aliases: `opus`, `claude-opus`, `opus-5.5`), **claude-opus-5** (`opus-5`)
-- **claude-sonnet-5-5** (aliases: `sonnet`, `claude-sonnet`, `sonnet-5.5`)
+- **claude-opus-5-6** (default; aliases: `opus`, `claude-opus`, `opus-5.6`), **claude-opus-5-5** (`opus-5.5`), **claude-opus-5** (`opus-5`)
+- **claude-fable-5-2** (aliases: `fable`, `claude-fable`, `fable-5.2`), **claude-fable-5-1** (`fable-5.1`), **claude-fable-5** (`fable-5`)
+- **claude-sonnet-5-6** (aliases: `sonnet`, `claude-sonnet`, `sonnet-5.6`), **claude-sonnet-5-5** (`sonnet-5.5`)
 - **claude-haiku-5-5** (aliases: `haiku`, `claude-haiku`, `haiku-5.5`)
 - Uses Claude Code CLI authentication (`claude login`) - no API key needed
 - Direct filesystem access from working directory
@@ -353,7 +355,7 @@ Claude via the Claude Agent SDK. `claude` uses its default model (Fable 5.2, or 
 Reach these only with the `copilot:` namespace (e.g. `copilot:gpt-6.2-sol`) — Copilot never serves bare model names. `copilot` alone uses GPT-6.2 Sol, or `COPILOT_DEFAULT_MODEL`. Uses your GitHub Copilot subscription (`gh auth login`) - no API key needed:
 
 - **OpenAI**: `gpt-6.2-sol` (aliases: `gpt-6`, `gpt-6.2`, `gpt-5`, `sol`), `gpt-6.3-astra` (aliases: `astra`, `gpt-6.3`), `gpt-6.1-sol` (alias: `gpt-6.1`), `gpt-6-sol`, `gpt-6-luna` (alias: `luna`), `gpt-5.6-sol` (alias: `gpt-5.6`), `gpt-5.6-terra`, `gpt-5.6-luna` (all support `reasoning_effort`)
-- **Anthropic**: `claude-opus-5.5` (aliases: `opus`, `claude`), `claude-fable-5.2` (alias: `fable`), `claude-fable-5.1`, `claude-fable-5`, `claude-sonnet-5.5` (alias: `sonnet`), `claude-haiku-5.5` (alias: `haiku`), `claude-sonnet-5`, `claude-opus-5`, `claude-opus-4.8`
+- **Anthropic**: `claude-opus-5.6` (aliases: `opus`, `claude`), `claude-opus-5.5`, `claude-fable-5.2` (alias: `fable`), `claude-fable-5.1`, `claude-fable-5`, `claude-sonnet-5.6` (alias: `sonnet`), `claude-sonnet-5.5`, `claude-haiku-5.5` (alias: `haiku`), `claude-sonnet-5`, `claude-opus-5`, `claude-opus-4.8`
 - **Google**: `gemini-4-neon` (aliases: `gemini`, `neon`, `gemini-4`), `gemini-4-carbon` (alias: `carbon`), `gemini-4-hydrogen` (alias: `hydrogen`), `gemini-3.8-flash` (alias: `gemini-flash`)
 
 ## 📚 Help & Documentation
@@ -414,13 +416,13 @@ CODEX_APPROVAL_POLICY=never                  # never (default), untrusted, on-fa
 # `openai`, ...) and for "auto". Must be a model or alias from that provider's
 # list; startup fails with suggestions otherwise.
 CODEX_DEFAULT_MODEL=gpt-6.3-astra            # CODEX_MODEL still works as a fallback
-CLAUDE_DEFAULT_MODEL=claude-fable-5-2
+CLAUDE_DEFAULT_MODEL=claude-opus-5-6
 AGY_DEFAULT_MODEL=gemini-4-neon               # Requires a paid Google AI Pro or Ultra plan; Free and Plus plans can use gemini:flash or set AGY_DEFAULT_MODEL=gemini-3.8-flash
 COPILOT_DEFAULT_MODEL=gpt-6.2-sol            # COPILOT_MODEL still works as a fallback
 OPENAI_DEFAULT_MODEL=gpt-6.2-sol
 GOOGLE_DEFAULT_MODEL=gemini-4-neon
 XAI_DEFAULT_MODEL=grok-4.5
-ANTHROPIC_DEFAULT_MODEL=claude-opus-5-5
+ANTHROPIC_DEFAULT_MODEL=claude-opus-5-6
 MISTRAL_DEFAULT_MODEL=mistral-medium-3-5
 DEEPSEEK_DEFAULT_MODEL=deepseek-v4-pro
 OPENROUTER_DEFAULT_MODEL=z-ai/glm-5.2        # any vendor/model slug is accepted
@@ -486,7 +488,7 @@ Every entry in `models` takes one of four forms:
 
 // A provider: its default model (hardcoded, or <PROVIDER>_DEFAULT_MODEL)
 "codex"; // -> Codex (GPT-6.3 Astra)
-"claude"; // -> Claude Agent SDK (Claude Fable 5.2)
+"claude"; // -> Claude Agent SDK (Claude Opus 5.6)
 "gemini"; // -> Antigravity CLI (Gemini 4 Neon)
 "openai"; // -> OpenAI API (GPT-6.2 Sol)
 
@@ -495,7 +497,7 @@ Every entry in `models` takes one of four forms:
 "openai:gpt-6.3-astra"; // -> OpenAI API, even when Codex is available
 "gemini:pro"; // -> Antigravity CLI (Gemini 4 Neon)
 "google:gemini-3.1-pro-preview"; // -> Google API
-"copilot:sonnet"; // -> GitHub Copilot (Claude Sonnet 5.5)
+"copilot:sonnet"; // -> GitHub Copilot (Claude Sonnet 5.6)
 "openrouter:z-ai/glm-5.2:online"; // -> OpenRouter with web search opt-in
 
 // A bare model ID or alias — the first configured provider that offers it
@@ -520,12 +522,12 @@ Provider priority order (subscription-based local providers first, then API-key 
 
 1. Codex (`codex` → GPT-6.3 Astra)
 2. Gemini via Antigravity CLI (`gemini` / `agy` → Gemini 4 Neon)
-3. Claude Agent SDK (`claude` → Claude Fable 5.2)
+3. Claude Agent SDK (`claude` → Claude Opus 5.6)
 4. Copilot (`copilot` → GPT-6.2 Sol; `auto` only, never bare names)
 5. OpenAI (`openai` → GPT-6.2 Sol)
 6. Google (`google` → Gemini 4 Neon)
 7. XAI (`xai` → Grok 4.5)
-8. Anthropic (`anthropic` → Claude Opus 5.5)
+8. Anthropic (`anthropic` → Claude Opus 5.6)
 9. Mistral (`mistral` → Mistral Medium 3.5)
 10. DeepSeek (`deepseek` → DeepSeek V4 Pro)
 11. OpenRouter (`openrouter` → GLM 5.2)

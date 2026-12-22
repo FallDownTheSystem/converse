@@ -137,6 +137,18 @@ const SUPPORTED_MODELS = {
 
   // Anthropic models
   // Bare `opus` and `claude` follow the current Opus generation.
+  'claude-opus-5.6': {
+    modelName: 'claude-opus-5.6',
+    friendlyName: 'Claude Opus 5.6 (via Copilot)',
+    contextWindow: 200000,
+    maxOutputTokens: 32768,
+    supportsStreaming: true,
+    supportsImages: false,
+    supportsWebSearch: false,
+    timeout: 1800000,
+    description: 'Anthropic Claude Opus 5.6 via Copilot subscription',
+    aliases: ['opus', 'claude', 'claude-opus-5-6'],
+  },
   'claude-opus-5.5': {
     modelName: 'claude-opus-5.5',
     friendlyName: 'Claude Opus 5.5 (via Copilot)',
@@ -147,7 +159,7 @@ const SUPPORTED_MODELS = {
     supportsWebSearch: false,
     timeout: 1800000,
     description: 'Anthropic Claude Opus 5.5 via Copilot subscription',
-    aliases: ['opus', 'claude', 'claude-opus-5-5'],
+    aliases: ['claude-opus-5-5'],
   },
   'claude-fable-5.2': {
     modelName: 'claude-fable-5.2',
@@ -185,6 +197,18 @@ const SUPPORTED_MODELS = {
     description: 'Anthropic Claude Fable 5 via Copilot subscription',
     aliases: [],
   },
+  'claude-sonnet-5.6': {
+    modelName: 'claude-sonnet-5.6',
+    friendlyName: 'Claude Sonnet 5.6 (via Copilot)',
+    contextWindow: 200000,
+    maxOutputTokens: 32768,
+    supportsStreaming: true,
+    supportsImages: false,
+    supportsWebSearch: false,
+    timeout: 1800000,
+    description: 'Anthropic Claude Sonnet 5.6 via Copilot subscription',
+    aliases: ['sonnet', 'claude-sonnet-5-6'],
+  },
   'claude-sonnet-5.5': {
     modelName: 'claude-sonnet-5.5',
     friendlyName: 'Claude Sonnet 5.5 (via Copilot)',
@@ -195,7 +219,7 @@ const SUPPORTED_MODELS = {
     supportsWebSearch: false,
     timeout: 1800000,
     description: 'Anthropic Claude Sonnet 5.5 via Copilot subscription',
-    aliases: ['sonnet', 'claude-sonnet-5-5'],
+    aliases: ['claude-sonnet-5-5'],
   },
   'claude-haiku-5.5': {
     modelName: 'claude-haiku-5.5',

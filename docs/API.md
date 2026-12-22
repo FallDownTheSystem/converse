@@ -553,18 +553,20 @@ Provide models as plain name strings in the `models` array. Each entry is `auto`
 
 | Model | Aliases | Context | Output | Notes |
 |-------|---------|---------|--------|-------|
-| `claude-opus-5-5` | `opus`, `opus-5.5`, `claude-opus` | 1M | 128K | Default. Flagship Opus, always-on adaptive thinking + effort (no compaction yet) |
+| `claude-opus-5-6` | `opus`, `opus-5.6`, `claude-opus` | 1M | 128K | Default. Flagship Opus, always-on adaptive thinking + effort, compaction; needs 30-day data retention unless eligible for zero data retention |
+| `claude-opus-5-5` | `opus-5.5` | 1M | 128K | Previous Opus, always-on adaptive thinking + effort |
 | `claude-fable-5-2` | `fable`, `claude-fable`, `fable-5.2` | 1M | 128K | Most capable, always-on adaptive thinking + effort, images, caching; needs 30-day data retention |
 | `claude-fable-5` | `fable-5` | 1M | 128K | First Fable generation, adaptive thinking + effort, images, caching, compaction |
-| `claude-opus-5` | `opus-5` | 1M | 128K | Previous Opus, adaptive thinking + effort, compaction |
+| `claude-opus-5` | `opus-5` | 1M | 128K | Earlier Opus, adaptive thinking + effort, compaction |
 | `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6` | `opus-4.8`, `opus-4.7`, `opus-4.6` | 200K (1M beta) | 128K | Previous Opus generations |
 | `claude-opus-4-5-20251101`, `claude-opus-4-1-20250805` | `opus-4.5`, `opus-4.1` | 200K | 64K / 32K | Earlier Opus tiers |
-| `claude-sonnet-5-5` | `sonnet`, `sonnet-5.5`, `claude-sonnet` | 1M | 128K | Current Sonnet, adaptive thinking + effort, compaction |
-| `claude-sonnet-4-6` | `sonnet-4.6` | 200K (1M beta) | 64K | Previous Sonnet, adaptive thinking |
+| `claude-sonnet-5-6` | `sonnet`, `sonnet-5.6`, `claude-sonnet` | 1M | 128K | Current Sonnet, always-on adaptive thinking + effort, compaction |
+| `claude-sonnet-5-5` | `sonnet-5.5` | 1M | 128K | Previous Sonnet, adaptive thinking + effort, compaction |
+| `claude-sonnet-4-6` | `sonnet-4.6` | 200K (1M beta) | 64K | Earlier Sonnet, adaptive thinking |
 | `claude-haiku-5-5` | `haiku`, `haiku-5.5`, `claude-haiku` | 1M | 128K | Current Haiku, adaptive thinking + effort, compaction |
 | `claude-haiku-4-5-20251001` | `haiku-4.5` | 200K | 64K | Previous Haiku, extended thinking |
 
-Models with adaptive thinking control depth via `reasoning_effort`, which is passed by name to Anthropic's `effort` parameter and clamped to what each model accepts: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5, Opus 5, Opus 4.8, and Opus 4.7 take `low`–`max`; Opus 4.6 and Sonnet 4.6 lack `xhigh` (it becomes `max`); Opus 4.5 tops out at `high`. `none` and `minimal` become `low` everywhere. System prompts are automatically cached for 1 hour; cache stats appear in response metadata as `cache_creation_input_tokens` / `cache_read_input_tokens`.
+Models with adaptive thinking control depth via `reasoning_effort`, which is passed by name to Anthropic's `effort` parameter and clamped to what each model accepts: Fable 5.2, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5, Haiku 5.5, Fable 5, Opus 5, Opus 4.8, and Opus 4.7 take `low`–`max`; Opus 4.6 and Sonnet 4.6 lack `xhigh` (it becomes `max`); Opus 4.5 tops out at `high`. `none` and `minimal` become `low` everywhere. System prompts are automatically cached for 1 hour; cache stats appear in response metadata as `cache_creation_input_tokens` / `cache_read_input_tokens`.
 
 ### Mistral Models
 
@@ -626,8 +628,8 @@ All three are uncensored ("abliterated") reasoning models using Abliteration's O
 
 **Claude** is available through the Claude Agent SDK, using Claude Code CLI authentication instead of an API key:
 
-- **Model**: `claude` (namespaces: `claude`, `claude-code`, `claude-sdk`) — defaults to Claude Fable 5.2 (`claude-fable-5-2`), or `CLAUDE_DEFAULT_MODEL`
-- **Model selection**: `claude-fable-5-2` (`fable`, `claude-fable`, `fable-5.2`), `claude-fable-5-1` (`fable-5.1`), `claude-fable-5` (`fable-5`), `claude-opus-5-5` (`opus`, `claude-opus`, `opus-5.5`), `claude-opus-5` (`opus-5`), `claude-sonnet-5-5` (`sonnet`, `claude-sonnet`, `sonnet-5.5`), `claude-haiku-5-5` (`haiku`, `claude-haiku`, `haiku-5.5`), e.g. `claude:opus`, `claude:fable`, `claude:sonnet`, `claude:haiku`. Other names are rejected with suggestions.
+- **Model**: `claude` (namespaces: `claude`, `claude-code`, `claude-sdk`) — defaults to Claude Opus 5.6 (`claude-opus-5-6`), or `CLAUDE_DEFAULT_MODEL`
+- **Model selection**: `claude-opus-5-6` (`opus`, `claude-opus`, `opus-5.6`), `claude-opus-5-5` (`opus-5.5`), `claude-opus-5` (`opus-5`), `claude-fable-5-2` (`fable`, `claude-fable`, `fable-5.2`), `claude-fable-5-1` (`fable-5.1`), `claude-fable-5` (`fable-5`), `claude-sonnet-5-6` (`sonnet`, `claude-sonnet`, `sonnet-5.6`), `claude-sonnet-5-5` (`sonnet-5.5`), `claude-haiku-5-5` (`haiku`, `claude-haiku`, `haiku-5.5`), e.g. `claude:opus`, `claude:fable`, `claude:sonnet`, `claude:haiku`. Other names are rejected with suggestions.
 - **Authentication**: `claude login` — no `ANTHROPIC_API_KEY` needed
 - **Availability**: the Claude Agent SDK is installed and `~/.claude/.credentials.json` exists (`$CLAUDE_CONFIG_DIR` when set), or `CLAUDE_CODE_OAUTH_TOKEN`/`ANTHROPIC_API_KEY` is in the environment; on macOS the Keychain login is assumed. An expired login is caught at call time and bare-name/`auto` routing fails over.
 - **Permissions**: runs with `bypassPermissions`
@@ -668,7 +670,7 @@ agy
 Reach these only with the `copilot:` namespace (also `github-copilot:`, `copilot-sdk:`; e.g. `copilot:gpt-6.2-sol`) — Copilot never serves bare model names. `copilot` alone uses GPT-6.2 Sol, or `COPILOT_DEFAULT_MODEL`. Available when the Copilot SDK is installed; uses your GitHub Copilot subscription (`gh auth login`) — no API key needed:
 
 - **OpenAI**: `gpt-6.2-sol` (aliases: `gpt-6`, `gpt-6.2`, `gpt-5`, `sol`), `gpt-6.3-astra` (aliases: `astra`, `gpt-6.3`), `gpt-6.1-sol` (alias: `gpt-6.1`), `gpt-6-sol`, `gpt-6-luna` (alias: `luna`), `gpt-5.6-sol` (alias: `gpt-5.6`), `gpt-5.6-terra`, `gpt-5.6-luna` (all accept `reasoning_effort`)
-- **Anthropic**: `claude-opus-5.5` (aliases: `opus`, `claude`), `claude-fable-5.2` (alias: `fable`), `claude-fable-5.1`, `claude-fable-5`, `claude-sonnet-5.5` (alias: `sonnet`), `claude-haiku-5.5` (alias: `haiku`), `claude-sonnet-5`, `claude-opus-5`, `claude-opus-4.8`
+- **Anthropic**: `claude-opus-5.6` (aliases: `opus`, `claude`), `claude-opus-5.5`, `claude-fable-5.2` (alias: `fable`), `claude-fable-5.1`, `claude-fable-5`, `claude-sonnet-5.6` (alias: `sonnet`), `claude-sonnet-5.5`, `claude-haiku-5.5` (alias: `haiku`), `claude-sonnet-5`, `claude-opus-5`, `claude-opus-4.8`
 - **Google**: `gemini-4-neon` (aliases: `gemini`, `neon`, `gemini-4`), `gemini-4-carbon` (alias: `carbon`), `gemini-4-hydrogen` (alias: `hydrogen`), `gemini-3.8-flash` (alias: `gemini-flash`)
 - Any other `copilot:<id>` is rejected with suggestions
 
@@ -697,10 +699,10 @@ Every entry in `models` takes one of four forms:
 "z-ai/glm-5.2:online"      // OpenRouter with web search opt-in
 "ablit"                    // Abliteration (-> abliterated-model-large-v2)
 "fable"                    // Claude Agent SDK (-> claude-fable-5-2), else Anthropic API
-"opus"                     // Claude Agent SDK (-> claude-opus-5-5), else Anthropic API
+"opus"                     // Claude Agent SDK (-> claude-opus-5-6), else Anthropic API
 "anthropic:opus"           // Anthropic API only
-"claude"                   // Claude Agent SDK (-> Claude Fable 5.2)
-"claude:opus"              // Claude Agent SDK (Claude Opus 5.5)
+"claude"                   // Claude Agent SDK (-> Claude Opus 5.6)
+"claude:opus"              // Claude Agent SDK (Claude Opus 5.6)
 "codex:luna"               // Codex (GPT-6 Luna)
 "gemini"                   // Antigravity CLI (Gemini 4 Neon)
 "copilot:gpt-6.2-sol"      // GitHub Copilot SDK
@@ -750,13 +752,13 @@ Each provider's default model (used for its bare provider name and for `auto`) c
 
 ```bash
 CODEX_DEFAULT_MODEL=gpt-6.3-astra            # CODEX_MODEL is honored as a legacy fallback
-CLAUDE_DEFAULT_MODEL=claude-fable-5-2
+CLAUDE_DEFAULT_MODEL=claude-opus-5-6
 AGY_DEFAULT_MODEL=gemini-4-neon               # Antigravity CLI (gemini)
 COPILOT_DEFAULT_MODEL=gpt-6.2-sol            # COPILOT_MODEL is honored as a legacy fallback
 OPENAI_DEFAULT_MODEL=gpt-6.2-sol
 GOOGLE_DEFAULT_MODEL=gemini-4-neon
 XAI_DEFAULT_MODEL=grok-4.5
-ANTHROPIC_DEFAULT_MODEL=claude-opus-5-5
+ANTHROPIC_DEFAULT_MODEL=claude-opus-5-6
 MISTRAL_DEFAULT_MODEL=mistral-medium-3-5
 DEEPSEEK_DEFAULT_MODEL=deepseek-v4-pro
 OPENROUTER_DEFAULT_MODEL=z-ai/glm-5.2        # any vendor/model slug is accepted

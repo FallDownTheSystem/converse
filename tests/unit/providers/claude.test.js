@@ -69,11 +69,13 @@ describe('Claude SDK Provider', () => {
       const models = claudeProvider.getSupportedModels();
 
       expect(Object.keys(models)).toEqual([
+        'claude-opus-5-6',
         'claude-fable-5-2',
         'claude-opus-5-5',
         'claude-opus-5',
         'claude-fable-5-1',
         'claude-fable-5',
+        'claude-sonnet-5-6',
         'claude-sonnet-5-5',
         'claude-haiku-5-5',
       ]);
@@ -81,8 +83,11 @@ describe('Claude SDK Provider', () => {
         expect(entry.modelName).toBe(id);
         expect(Array.isArray(entry.aliases)).toBe(true);
       }
+      expect(models['claude-opus-5-6'].aliases).toEqual(
+        expect.arrayContaining(['opus', 'claude-opus', 'claude-opus-5.6', 'opus-5-6', 'opus-5.6']),
+      );
       expect(models['claude-opus-5-5'].aliases).toEqual(
-        expect.arrayContaining(['opus', 'claude-opus', 'claude-opus-5.5', 'opus-5-5', 'opus-5.5']),
+        ['claude-opus-5.5', 'opus-5-5', 'opus-5.5'],
       );
       expect(models['claude-opus-5'].aliases).toEqual(
         expect.arrayContaining(['opus-5', 'opus5']),
@@ -96,16 +101,19 @@ describe('Claude SDK Provider', () => {
       expect(models['claude-fable-5'].aliases).toEqual(
         expect.arrayContaining(['fable-5', 'fable5']),
       );
+      expect(models['claude-sonnet-5-6'].aliases).toEqual(
+        expect.arrayContaining(['sonnet', 'claude-sonnet', 'claude-sonnet-5.6', 'sonnet-5-6', 'sonnet-5.6']),
+      );
       expect(models['claude-sonnet-5-5'].aliases).toEqual(
-        expect.arrayContaining(['sonnet', 'claude-sonnet', 'claude-sonnet-5.5', 'sonnet-5-5', 'sonnet-5.5']),
+        ['claude-sonnet-5.5', 'sonnet-5-5', 'sonnet-5.5'],
       );
       expect(models['claude-haiku-5-5'].aliases).toEqual(
         expect.arrayContaining(['haiku', 'claude-haiku', 'claude-haiku-5.5', 'haiku-5-5', 'haiku-5.5']),
       );
     });
 
-    it('should expose Claude Fable 5.2 as the default model', () => {
-      expect(claudeProvider.defaultModel).toBe('claude-fable-5-2');
+    it('should expose Claude Opus 5.6 as the default model', () => {
+      expect(claudeProvider.defaultModel).toBe('claude-opus-5-6');
     });
 
     it('should not treat router namespaces or empty names as models', () => {
@@ -127,7 +135,7 @@ describe('Claude SDK Provider', () => {
         'claude-opus-5',
       );
       expect(claudeProvider.getModelConfig('OPUS').modelName).toBe(
-        'claude-opus-5-5',
+        'claude-opus-5-6',
       );
       expect(claudeProvider.getModelConfig('Claude-Fable-5.1').modelName).toBe(
         'claude-fable-5-1',
@@ -139,7 +147,7 @@ describe('Claude SDK Provider', () => {
         'claude-fable-5-2',
       );
       expect(claudeProvider.getModelConfig('opus').modelName).toBe(
-        'claude-opus-5-5',
+        'claude-opus-5-6',
       );
     });
 
@@ -150,12 +158,13 @@ describe('Claude SDK Provider', () => {
 
   describe('Router resolution of the claude namespace', () => {
     const cases = [
-      ['claude', 'claude-fable-5-2'],
-      ['claude-sdk', 'claude-fable-5-2'],
-      ['claude-code', 'claude-fable-5-2'],
-      ['claude:', 'claude-fable-5-2'],
-      ['claude: ', 'claude-fable-5-2'],
-      ['claude:opus', 'claude-opus-5-5'],
+      ['claude', 'claude-opus-5-6'],
+      ['claude-sdk', 'claude-opus-5-6'],
+      ['claude-code', 'claude-opus-5-6'],
+      ['claude:', 'claude-opus-5-6'],
+      ['claude: ', 'claude-opus-5-6'],
+      ['claude:opus', 'claude-opus-5-6'],
+      ['claude:opus-5.6', 'claude-opus-5-6'],
       ['claude:opus-5.5', 'claude-opus-5-5'],
       ['claude:claude-opus-5-5', 'claude-opus-5-5'],
       ['CLAUDE:OPUS-5.5', 'claude-opus-5-5'],
@@ -172,7 +181,8 @@ describe('Claude SDK Provider', () => {
       ['claude:claude-fable-5.1', 'claude-fable-5-1'],
       ['claude:claude-fable-5-1', 'claude-fable-5-1'],
       ['CLAUDE:FABLE-5.1', 'claude-fable-5-1'],
-      ['claude:sonnet', 'claude-sonnet-5-5'],
+      ['claude:sonnet', 'claude-sonnet-5-6'],
+      ['claude:sonnet-5.5', 'claude-sonnet-5-5'],
       ['claude:claude-sonnet-5-5', 'claude-sonnet-5-5'],
       ['claude:haiku', 'claude-haiku-5-5'],
       ['claude:claude-haiku-5-5', 'claude-haiku-5-5'],
@@ -189,10 +199,10 @@ describe('Claude SDK Provider', () => {
 
     it('should honor the configured default-model override for bare "claude"', () => {
       const result = resolveModelSpec('claude', providersWithClaudeAvailable(), {
-        providers: { claudedefaultmodel: 'opus' },
+        providers: { claudedefaultmodel: 'fable' },
       });
       expect(result.status).toBe('ok');
-      expect(result.resolvedModel).toBe('claude-opus-5-5');
+      expect(result.resolvedModel).toBe('claude-fable-5-2');
     });
 
     it('should reject unknown claude: models with suggestions', () => {
@@ -263,11 +273,12 @@ describe('Claude SDK Provider', () => {
 
   describe('Model resolution in invoke', () => {
     const cases = [
-      ['', 'claude-fable-5-2'],
+      ['', 'claude-opus-5-6'],
       ['claude-fable-5-2', 'claude-fable-5-2'],
       ['fable-5.2', 'claude-fable-5-2'],
       ['claude-opus-5-5', 'claude-opus-5-5'],
-      ['opus', 'claude-opus-5-5'],
+      ['opus', 'claude-opus-5-6'],
+      ['opus-5.6', 'claude-opus-5-6'],
       ['opus-5.5', 'claude-opus-5-5'],
       ['OPUS-5.5', 'claude-opus-5-5'],
       ['claude-opus-5', 'claude-opus-5'],
@@ -281,7 +292,8 @@ describe('Claude SDK Provider', () => {
       ['FABLE-5.1', 'claude-fable-5-1'],
       ['claude-fable-5', 'claude-fable-5'],
       ['fable-5', 'claude-fable-5'],
-      ['sonnet', 'claude-sonnet-5-5'],
+      ['sonnet', 'claude-sonnet-5-6'],
+      ['sonnet-5.6', 'claude-sonnet-5-6'],
       ['sonnet-5.5', 'claude-sonnet-5-5'],
       ['haiku', 'claude-haiku-5-5'],
       ['haiku-5.5', 'claude-haiku-5-5'],
@@ -307,13 +319,13 @@ describe('Claude SDK Provider', () => {
       });
     });
 
-    it('should default to Claude Fable 5.2 when no model is specified', async () => {
+    it('should default to Claude Opus 5.6 when no model is specified', async () => {
       await claudeProvider.invoke([{ role: 'user', content: 'Hi' }], {
         config: mockConfig,
       });
 
       const queryArgs = mockQuery.mock.calls[0][0];
-      expect(queryArgs.options.model).toBe('claude-fable-5-2');
+      expect(queryArgs.options.model).toBe('claude-opus-5-6');
     });
 
     it.each(['claude-sonnet-4-6', 'claude:opus', 'claude'])(

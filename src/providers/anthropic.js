@@ -21,6 +21,37 @@ const EFFORT_TIERS_LEGACY = ['low', 'medium', 'high'];
 
 // Define supported Claude models with their capabilities
 const SUPPORTED_MODELS = {
+  'claude-opus-5-6': {
+    modelName: 'claude-opus-5-6',
+    friendlyName: 'Claude Opus 5.6',
+    contextWindow: 1000000, // 1M context by default - no beta header required
+    maxOutputTokens: 128000,
+    supportsStreaming: true,
+    supportsImages: true,
+    supportsWebSearch: false,
+    supportsThinking: true,
+    supportsAdaptiveThinking: true, // Thinking is always on and cannot be disabled
+    timeout: 1800000,
+    supportsEffort: true,
+    effortGA: true,
+    effortTiers: EFFORT_TIERS_FULL,
+    supportsCompaction: true,
+    supportsDefaultFallback: true,
+    description:
+      'Claude Opus 5.6 - Flagship Opus for long-running agentic coding and knowledge work (requires 30-day data retention)',
+    aliases: [
+      'claude-opus-5-6',
+      'claude-opus-5.6',
+      'claude-5.6-opus',
+      'claude-5-6-opus',
+      'opus-5.6',
+      'opus-5-6',
+      'opus5.6',
+      'opus5-6',
+      'opus',
+      'claude-opus',
+    ],
+  },
   'claude-opus-5-5': {
     modelName: 'claude-opus-5-5',
     friendlyName: 'Claude Opus 5.5',
@@ -39,7 +70,7 @@ const SUPPORTED_MODELS = {
     supportsCompaction: false,
     supportsDefaultFallback: true,
     description:
-      'Claude Opus 5.5 - Flagship Opus for complex agentic coding and deep reasoning; matches Fable 5.1 on most work at Opus pricing',
+      'Claude Opus 5.5 - Previous Opus generation for complex agentic coding and deep reasoning; matches Fable 5.1 on most work at Opus pricing',
     aliases: [
       'claude-opus-5-5',
       'claude-opus-5.5',
@@ -49,8 +80,6 @@ const SUPPORTED_MODELS = {
       'opus-5-5',
       'opus5.5',
       'opus5-5',
-      'opus',
-      'claude-opus',
     ],
   },
   'claude-fable-5-2': {
@@ -126,13 +155,44 @@ const SUPPORTED_MODELS = {
     supportsCompaction: true,
     supportsDefaultFallback: true,
     description:
-      'Claude Opus 5 - Previous Opus generation for complex agentic coding and deep reasoning',
+      'Claude Opus 5 - Earlier Opus generation for complex agentic coding and deep reasoning',
     aliases: [
       'claude-opus-5',
       'claude-5-opus',
       'opus-5',
       'opus5',
       'claude-opus-5.0',
+    ],
+  },
+  'claude-sonnet-5-6': {
+    modelName: 'claude-sonnet-5-6',
+    friendlyName: 'Claude Sonnet 5.6',
+    contextWindow: 1000000, // 1M context by default - no beta header required
+    maxOutputTokens: 128000,
+    supportsStreaming: true,
+    supportsImages: true,
+    supportsWebSearch: false,
+    supportsThinking: true,
+    supportsAdaptiveThinking: true, // Thinking is always on and cannot be disabled
+    timeout: 1800000,
+    supportsEffort: true,
+    effortGA: true,
+    effortTiers: EFFORT_TIERS_FULL,
+    supportsCompaction: true,
+    supportsDefaultFallback: true,
+    description:
+      'Claude Sonnet 5.6 - Current Sonnet: speed and capability for everyday coding and agentic work',
+    aliases: [
+      'claude-sonnet-5-6',
+      'claude-sonnet-5.6',
+      'claude-5.6-sonnet',
+      'claude-5-6-sonnet',
+      'sonnet-5.6',
+      'sonnet-5-6',
+      'sonnet5.6',
+      'sonnet5-6',
+      'sonnet',
+      'claude-sonnet',
     ],
   },
   'claude-sonnet-5-5': {
@@ -152,7 +212,7 @@ const SUPPORTED_MODELS = {
     supportsCompaction: true,
     supportsDefaultFallback: true,
     description:
-      'Claude Sonnet 5.5 - Current Sonnet: speed and capability for everyday coding and agentic work',
+      'Claude Sonnet 5.5 - Previous Sonnet generation for everyday coding and agentic work',
     aliases: [
       'claude-sonnet-5-5',
       'claude-sonnet-5.5',
@@ -162,8 +222,6 @@ const SUPPORTED_MODELS = {
       'sonnet-5-5',
       'sonnet5.5',
       'sonnet5-5',
-      'sonnet',
-      'claude-sonnet',
     ],
   },
   'claude-opus-4-8': {
@@ -695,7 +753,7 @@ async function getAnthropicSDK() {
 /**
  * Main Anthropic provider implementation
  */
-const DEFAULT_MODEL = 'claude-opus-5-5';
+const DEFAULT_MODEL = 'claude-opus-5-6';
 
 export const anthropicProvider = {
   defaultModel: DEFAULT_MODEL,

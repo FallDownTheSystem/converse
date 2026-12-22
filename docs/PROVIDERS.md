@@ -53,14 +53,16 @@ This guide documents all supported AI providers in the Converse MCP Server and t
 - **Get Key**: [console.anthropic.com](https://console.anthropic.com/)
 - **Environment Variable**: `ANTHROPIC_API_KEY`
 - **Supported Models**:
-  - `claude-opus-5-5` (aliases `opus`, `opus-5.5`, `claude-opus`) - Default. Flagship Opus for complex agentic coding and deep reasoning; thinking is always on, effort `low`–`max` (1M context, 128K output)
+  - `claude-opus-5-6` (aliases `opus`, `opus-5.6`, `claude-opus`) - Default. Flagship Opus for long-running agentic coding and knowledge work; thinking is always on, effort `low`–`max` (1M context, 128K output). Needs 30-day data retention unless the organization is eligible for zero data retention; otherwise requests fail with a 400, and `ANTHROPIC_DEFAULT_MODEL=claude-opus-5-5` restores the previous default.
+  - `claude-opus-5-5` (alias `opus-5.5`) - Previous Opus generation; thinking is always on, effort `low`–`max` (1M context, 128K output)
   - `claude-fable-5-2` (aliases `fable`, `claude-fable`, `fable-5.2`) - Most capable model for demanding reasoning and long-horizon agentic work; thinking is always on, and the workspace must keep 30-day data retention (1M context, 128K output)
   - `claude-fable-5` (alias `fable-5`) - First Fable generation (1M context, 128K output)
-  - `claude-opus-5` (alias `opus-5`) - Previous Opus generation (1M context, 128K output)
+  - `claude-opus-5` (alias `opus-5`) - Earlier Opus generation (1M context, 128K output)
   - `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6` - Earlier Opus generations with adaptive thinking (128K output)
   - `claude-opus-4-5-20251101`, `claude-opus-4-1-20250805` - Legacy Opus models (64K / 32K output)
-  - `claude-sonnet-5-5` (aliases `sonnet`, `sonnet-5.5`, `claude-sonnet`) - Current Sonnet: speed and capability for everyday coding and agentic work; adaptive thinking, effort `low`–`max` (1M context, 128K output)
-  - `claude-sonnet-4-6` (alias `sonnet-4.6`) - Previous Sonnet generation with adaptive thinking (64K output)
+  - `claude-sonnet-5-6` (aliases `sonnet`, `sonnet-5.6`, `claude-sonnet`) - Current Sonnet: speed and capability for everyday coding and agentic work; thinking is always on, effort `low`–`max` (1M context, 128K output)
+  - `claude-sonnet-5-5` (alias `sonnet-5.5`) - Previous Sonnet generation; adaptive thinking, effort `low`–`max` (1M context, 128K output)
+  - `claude-sonnet-4-6` (alias `sonnet-4.6`) - Earlier Sonnet generation with adaptive thinking (64K output)
   - `claude-sonnet-4-5-20250929` - Legacy Sonnet (64K output)
   - `claude-haiku-5-5` (aliases `haiku`, `haiku-5.5`, `claude-haiku`) - Current Haiku: fastest and cheapest Claude for high-volume and latency-sensitive work; adaptive thinking, effort `low`–`max` (1M context, 128K output)
   - `claude-haiku-4-5-20251001` (alias `haiku-4.5`) - Previous Haiku generation with extended thinking (64K output)
@@ -229,15 +231,17 @@ agy
 - **Setup Required**: Authenticate once with `claude login` (Claude Code CLI)
 - **Availability**: The Claude Agent SDK is installed and a credential is present: `~/.claude/.credentials.json` (`$CLAUDE_CONFIG_DIR/.credentials.json` when set), or `CLAUDE_CODE_OAUTH_TOKEN` / `ANTHROPIC_API_KEY` in the environment. On macOS the login lives in the Keychain and is assumed present. An expired login is caught at call time, and bare-name/`auto` routing fails over to the next provider.
 - **Environment Variables**:
-  - `CLAUDE_DEFAULT_MODEL` - Model used for bare `claude` and `auto` (default: `claude-fable-5-2`)
+  - `CLAUDE_DEFAULT_MODEL` - Model used for bare `claude` and `auto` (default: `claude-opus-5-6`)
 - **Supported Models** (namespaces: `claude`, `claude-code`, `claude-sdk`):
-  - `claude` - Defaults to Claude Fable 5.2 (`claude-fable-5-2`)
+  - `claude` - Defaults to Claude Opus 5.6 (`claude-opus-5-6`)
+  - `claude-opus-5-6` (aliases: `opus`, `claude-opus`, `opus-5.6`) - Claude Opus 5.6 (`claude:opus`). On Enterprise plans an admin must enable it first.
+  - `claude-opus-5-5` (alias: `opus-5.5`) - Claude Opus 5.5
+  - `claude-opus-5` (alias: `opus-5`) - Claude Opus 5
   - `claude-fable-5-2` (aliases: `fable`, `claude-fable`, `fable-5.2`) - Claude Fable 5.2 (`claude:fable`). Depending on the plan, Claude Code can bill Fable usage to usage credits without asking.
   - `claude-fable-5-1` (alias: `fable-5.1`) - Claude Fable 5.1
   - `claude-fable-5` (alias: `fable-5`) - Claude Fable 5.0
-  - `claude-opus-5-5` (aliases: `opus`, `claude-opus`, `opus-5.5`) - Claude Opus 5.5 (`claude:opus`)
-  - `claude-opus-5` (alias: `opus-5`) - Claude Opus 5
-  - `claude-sonnet-5-5` (aliases: `sonnet`, `claude-sonnet`, `sonnet-5.5`) - Claude Sonnet 5.5 (`claude:sonnet`)
+  - `claude-sonnet-5-6` (aliases: `sonnet`, `claude-sonnet`, `sonnet-5.6`) - Claude Sonnet 5.6 (`claude:sonnet`). On Enterprise plans an admin must enable it first.
+  - `claude-sonnet-5-5` (alias: `sonnet-5.5`) - Claude Sonnet 5.5
   - `claude-haiku-5-5` (aliases: `haiku`, `claude-haiku`, `haiku-5.5`) - Claude Haiku 5.5 (`claude:haiku`)
   - Names outside this catalog are rejected with suggestions (e.g. `claude:sonnet-4.6` suggests `anthropic:sonnet-4.6`)
 
@@ -252,7 +256,7 @@ agy
 **Differences from Anthropic API Provider:**
 - **Authentication**: Claude Code login vs `ANTHROPIC_API_KEY`
 - **Billing**: Claude subscription vs pay-per-use API
-- **Model Routing**: `claude` and `claude:<model>` → SDK provider; `anthropic:<model>` → API provider; bare names both serve as the same model (`fable`, `opus`, `sonnet`, `haiku`, `claude-fable-5-2`, `claude-fable-5`, `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`) → SDK first, then the API on authentication/availability failure; bare names only one of them serves (e.g., `haiku-4.5`, `sonnet-4.6` on the API; `fable-5.1` on the SDK) → that provider.
+- **Model Routing**: `claude` and `claude:<model>` → SDK provider; `anthropic:<model>` → API provider; bare names both serve as the same model (`fable`, `opus`, `sonnet`, `haiku`, `claude-fable-5-2`, `claude-fable-5`, `claude-opus-5-6`, `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-6`, `claude-sonnet-5-5`, `claude-haiku-5-5`) → SDK first, then the API on authentication/availability failure; bare names only one of them serves (e.g., `haiku-4.5`, `sonnet-4.6` on the API; `fable-5.1` on the SDK) → that provider.
 - **Permissions**: The SDK runs with `bypassPermissions`, and bare names and `auto` reach it whenever it is available. Use `anthropic:<model>` to keep a request on the plain API.
 
 ### GitHub Copilot SDK
@@ -265,7 +269,7 @@ agy
 - **Supported Models** (namespace-only: reach them with `copilot:`, `github-copilot:` or `copilot-sdk:`, e.g. `copilot:gpt-6.2-sol`; Copilot never serves bare model names):
   - `copilot` - GPT-6.2 Sol, or `COPILOT_DEFAULT_MODEL`
   - OpenAI: `gpt-6.2-sol` (aliases: `gpt-6`, `gpt-6.2`, `gpt-5`, `sol`), `gpt-6.3-astra` (aliases: `astra`, `gpt-6.3`), `gpt-6.1-sol` (alias: `gpt-6.1`), `gpt-6-sol`, `gpt-6-luna` (alias: `luna`), `gpt-5.6-sol` (alias: `gpt-5.6`), `gpt-5.6-terra`, `gpt-5.6-luna`
-  - Anthropic: `claude-opus-5.5` (aliases: `opus`, `claude`; Copilot Pro+/Max/Business/Enterprise), `claude-fable-5.2` (alias: `fable`), `claude-fable-5.1`, `claude-fable-5`, `claude-sonnet-5.5` (alias: `sonnet`), `claude-haiku-5.5` (alias: `haiku`), `claude-sonnet-5`, `claude-opus-5`, `claude-opus-4.8`
+  - Anthropic: `claude-opus-5.6` (aliases: `opus`, `claude`; Copilot Pro+/Max/Business/Enterprise; Business and Enterprise admins must enable its policy unless the enterprise has zero data retention), `claude-opus-5.5` (Copilot Pro+/Max/Business/Enterprise), `claude-fable-5.2` (alias: `fable`), `claude-fable-5.1`, `claude-fable-5`, `claude-sonnet-5.6` (alias: `sonnet`), `claude-sonnet-5.5`, `claude-haiku-5.5` (alias: `haiku`), `claude-sonnet-5`, `claude-opus-5`, `claude-opus-4.8`
   - Google: `gemini-4-neon` (aliases: `gemini`, `neon`, `gemini-4`), `gemini-4-carbon` (alias: `carbon`), `gemini-4-hydrogen` (alias: `hydrogen`), `gemini-3.8-flash` (alias: `gemini-flash`)
 - **Reasoning**: The GPT-6 and GPT-5.6 tiers accept `reasoning_effort` (clamped onto Copilot's `low`–`xhigh`).
 - **Unknown IDs**: Any other `copilot:<id>` is rejected with suggestions; only the IDs and aliases above are accepted.
@@ -305,13 +309,13 @@ Each provider has a `<PROVIDER>_DEFAULT_MODEL` variable that sets the model used
 
 ```bash
 CODEX_DEFAULT_MODEL=gpt-6.3-astra             # CODEX_MODEL is honored as a legacy fallback
-CLAUDE_DEFAULT_MODEL=claude-fable-5-2
+CLAUDE_DEFAULT_MODEL=claude-opus-5-6
 AGY_DEFAULT_MODEL=gemini-4-neon               # Antigravity CLI (gemini)
 COPILOT_DEFAULT_MODEL=gpt-6.2-sol            # COPILOT_MODEL is honored as a legacy fallback
 OPENAI_DEFAULT_MODEL=gpt-6.2-sol
 GOOGLE_DEFAULT_MODEL=gemini-4-neon
 XAI_DEFAULT_MODEL=grok-4.5
-ANTHROPIC_DEFAULT_MODEL=claude-opus-5-5
+ANTHROPIC_DEFAULT_MODEL=claude-opus-5-6
 MISTRAL_DEFAULT_MODEL=mistral-medium-3-5
 DEEPSEEK_DEFAULT_MODEL=deepseek-v4-pro
 OPENROUTER_DEFAULT_MODEL=z-ai/glm-5.2        # any vendor/model slug is accepted
@@ -412,11 +416,11 @@ Examples:
 "gpt-6"                    // Codex (gpt-6.2-sol), else OpenAI API
 "openai:gpt-6"             // OpenAI API only
 "fable"                    // Claude Agent SDK (claude-fable-5-2), else Anthropic API
-"opus"                     // Claude Agent SDK (claude-opus-5-5), else Anthropic API
+"opus"                     // Claude Agent SDK (claude-opus-5-6), else Anthropic API
 "anthropic:opus"           // Anthropic API only
-"sonnet"                   // Claude Agent SDK (claude-sonnet-5-5), else Anthropic API
-"claude"                   // Claude Agent SDK (defaults to Claude Fable 5.2)
-"claude:opus"              // Claude Agent SDK (Claude Opus 5.5)
+"sonnet"                   // Claude Agent SDK (claude-sonnet-5-6), else Anthropic API
+"claude"                   // Claude Agent SDK (defaults to Claude Opus 5.6)
+"claude:opus"              // Claude Agent SDK (Claude Opus 5.6)
 "pro"                      // Antigravity CLI (gemini-4-neon), else Google API
 "google:pro"               // Google API only
 "gemini-2.5-pro"           // Google API

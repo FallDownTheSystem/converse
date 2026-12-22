@@ -62,13 +62,13 @@ describe('Model Routing', () => {
     it('uses each provider\'s hardcoded default', () => {
       const providers = providersWith();
       expect(getDefaultModelForProvider('codex', providers, {})).toBe('gpt-6.3-astra');
-      expect(getDefaultModelForProvider('claude', providers, {})).toBe('claude-fable-5-2');
+      expect(getDefaultModelForProvider('claude', providers, {})).toBe('claude-opus-5-6');
       expect(getDefaultModelForProvider('gemini-cli', providers, {})).toBe('gemini-4-neon');
       expect(getDefaultModelForProvider('copilot', providers, {})).toBe('gpt-6.2-sol');
       expect(getDefaultModelForProvider('openai', providers, {})).toBe('gpt-6.2-sol');
       expect(getDefaultModelForProvider('google', providers, {})).toBe('gemini-4-neon');
       expect(getDefaultModelForProvider('xai', providers, {})).toBe('grok-4.5');
-      expect(getDefaultModelForProvider('anthropic', providers, {})).toBe('claude-opus-5-5');
+      expect(getDefaultModelForProvider('anthropic', providers, {})).toBe('claude-opus-5-6');
       expect(getDefaultModelForProvider('mistral', providers, {})).toBe('mistral-medium-3-5');
       expect(getDefaultModelForProvider('deepseek', providers, {})).toBe('deepseek-v4-pro');
       expect(getDefaultModelForProvider('openrouter', providers, {})).toBe('z-ai/glm-5.2');
@@ -106,7 +106,7 @@ describe('Model Routing', () => {
       ).toEqual(['codex:gpt-6.3-astra']);
       expect(
         candidatesOf(route('copilot', {}, { providers: { copilotmodel: 'sonnet' } })),
-      ).toEqual(['copilot:claude-sonnet-5.5']);
+      ).toEqual(['copilot:claude-sonnet-5.6']);
     });
 
     it('rejects an override that is not in the provider catalog, with suggestions', () => {
@@ -130,7 +130,7 @@ describe('Model Routing', () => {
       expect(getAutoModelSpecs(providersWith(), {}, { limit: 3 })).toEqual([
         'codex:gpt-6.3-astra',
         'gemini:gemini-4-neon',
-        'claude:claude-fable-5-2',
+        'claude:claude-opus-5-6',
       ]);
     });
   });
@@ -143,7 +143,7 @@ describe('Model Routing', () => {
       expect(candidatesOf(route('gemini:pro'))).toEqual(['gemini-cli:gemini-4-neon']);
       expect(candidatesOf(route('agy:flash'))).toEqual(['gemini-cli:gemini-3.8-flash']);
       expect(candidatesOf(route('claude:fable'))).toEqual(['claude:claude-fable-5-2']);
-      expect(candidatesOf(route('copilot:sonnet'))).toEqual(['copilot:claude-sonnet-5.5']);
+      expect(candidatesOf(route('copilot:sonnet'))).toEqual(['copilot:claude-sonnet-5.6']);
     });
 
     it('is case-insensitive in namespace and model', () => {
@@ -181,16 +181,16 @@ describe('Model Routing', () => {
       expect(candidatesOf(route('sol'))).toEqual(['codex:gpt-6.2-sol', 'openai:gpt-6.2-sol']);
       expect(candidatesOf(route('gpt-6.3'))).toEqual(['codex:gpt-6.3-astra', 'openai:gpt-6.3-astra']);
       expect(candidatesOf(route('opus'))).toEqual([
-        'claude:claude-opus-5-5',
-        'anthropic:claude-opus-5-5',
+        'claude:claude-opus-5-6',
+        'anthropic:claude-opus-5-6',
       ]);
       expect(candidatesOf(route('fable'))).toEqual([
         'claude:claude-fable-5-2',
         'anthropic:claude-fable-5-2',
       ]);
       expect(candidatesOf(route('sonnet'))).toEqual([
-        'claude:claude-sonnet-5-5',
-        'anthropic:claude-sonnet-5-5',
+        'claude:claude-sonnet-5-6',
+        'anthropic:claude-sonnet-5-6',
       ]);
       expect(candidatesOf(route('haiku'))).toEqual([
         'claude:claude-haiku-5-5',

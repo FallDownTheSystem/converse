@@ -22,16 +22,16 @@ import {
   isPackageResolvable,
 } from '../utils/localProviderAuth.js';
 
-const DEFAULT_MODEL = 'claude-fable-5-2';
+const DEFAULT_MODEL = 'claude-opus-5-6';
 const SDK_EFFORT_TIERS = ['low', 'medium', 'high', 'xhigh', 'max'];
 const CLAUDE_SDK_PACKAGE = '@anthropic-ai/claude-agent-sdk';
 
 // Keyed by the model ID the Agent SDK accepts, which is also the canonical ID
 // the router resolves to.
 const SUPPORTED_MODELS = {
-  'claude-fable-5-2': {
-    modelName: 'claude-fable-5-2',
-    friendlyName: 'Claude Fable 5.2 (via Agent SDK)',
+  'claude-opus-5-6': {
+    modelName: 'claude-opus-5-6',
+    friendlyName: 'Claude Opus 5.6 (via Agent SDK)',
     contextWindow: 1000000,
     maxOutputTokens: 128000,
     supportsStreaming: true,
@@ -39,7 +39,26 @@ const SUPPORTED_MODELS = {
     supportsWebSearch: false, // SDK accesses files directly, not web
     timeout: 1800000, // 30 minutes
     description:
-      'Claude Fable 5.2 via Agent SDK (default) - requires claude login authentication',
+      'Claude Opus 5.6 via Agent SDK (default) - requires claude login authentication',
+    aliases: [
+      'opus',
+      'claude-opus',
+      'claude-opus-5.6',
+      'opus-5-6',
+      'opus-5.6',
+    ],
+  },
+  'claude-fable-5-2': {
+    modelName: 'claude-fable-5-2',
+    friendlyName: 'Claude Fable 5.2 (via Agent SDK)',
+    contextWindow: 1000000,
+    maxOutputTokens: 128000,
+    supportsStreaming: true,
+    supportsImages: true,
+    supportsWebSearch: false,
+    timeout: 1800000,
+    description:
+      'Claude Fable 5.2 via Agent SDK - requires claude login authentication',
     aliases: [
       'fable',
       'claude-fable',
@@ -59,13 +78,7 @@ const SUPPORTED_MODELS = {
     timeout: 1800000,
     description:
       'Claude Opus 5.5 via Agent SDK - requires claude login authentication',
-    aliases: [
-      'opus',
-      'claude-opus',
-      'claude-opus-5.5',
-      'opus-5-5',
-      'opus-5.5',
-    ],
+    aliases: ['claude-opus-5.5', 'opus-5-5', 'opus-5.5'],
   },
   'claude-opus-5': {
     modelName: 'claude-opus-5',
@@ -106,6 +119,25 @@ const SUPPORTED_MODELS = {
       'Claude Fable 5 via Agent SDK - requires claude login authentication',
     aliases: ['fable-5', 'fable5'],
   },
+  'claude-sonnet-5-6': {
+    modelName: 'claude-sonnet-5-6',
+    friendlyName: 'Claude Sonnet 5.6 (via Agent SDK)',
+    contextWindow: 1000000,
+    maxOutputTokens: 128000,
+    supportsStreaming: true,
+    supportsImages: true,
+    supportsWebSearch: false,
+    timeout: 1800000,
+    description:
+      'Claude Sonnet 5.6 via Agent SDK - requires claude login authentication',
+    aliases: [
+      'sonnet',
+      'claude-sonnet',
+      'claude-sonnet-5.6',
+      'sonnet-5-6',
+      'sonnet-5.6',
+    ],
+  },
   'claude-sonnet-5-5': {
     modelName: 'claude-sonnet-5-5',
     friendlyName: 'Claude Sonnet 5.5 (via Agent SDK)',
@@ -117,13 +149,7 @@ const SUPPORTED_MODELS = {
     timeout: 1800000,
     description:
       'Claude Sonnet 5.5 via Agent SDK - requires claude login authentication',
-    aliases: [
-      'sonnet',
-      'claude-sonnet',
-      'claude-sonnet-5.5',
-      'sonnet-5-5',
-      'sonnet-5.5',
-    ],
+    aliases: ['claude-sonnet-5.5', 'sonnet-5-5', 'sonnet-5.5'],
   },
   'claude-haiku-5-5': {
     modelName: 'claude-haiku-5-5',

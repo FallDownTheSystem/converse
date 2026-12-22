@@ -93,9 +93,11 @@ describe('Anthropic Provider', () => {
       expect(Object.keys(models).length).toBeGreaterThan(0);
 
       // Check for some expected models
+      expect(models['claude-opus-5-6']).toBeDefined();
       expect(models['claude-opus-5-5']).toBeDefined();
       expect(models['claude-fable-5']).toBeDefined();
       expect(models['claude-opus-5']).toBeDefined();
+      expect(models['claude-sonnet-5-6']).toBeDefined();
       expect(models['claude-sonnet-5-5']).toBeDefined();
       expect(models['claude-sonnet-4-6']).toBeDefined();
       expect(models['claude-sonnet-4-5-20250929']).toBeDefined();
@@ -151,6 +153,20 @@ describe('Anthropic Provider', () => {
       });
     });
 
+    it('should get Claude Opus 5.6 config with correct specifications', () => {
+      const config = anthropicProvider.getModelConfig('claude-opus-5-6');
+
+      expect(config).toBeDefined();
+      expect(config.modelName).toBe('claude-opus-5-6');
+      expect(config.friendlyName).toBe('Claude Opus 5.6');
+      expect(config.contextWindow).toBe(1000000);
+      expect(config.maxOutputTokens).toBe(128000);
+      expect(config.supportsAdaptiveThinking).toBe(true);
+      expect(config.supportsEffort).toBe(true);
+      expect(config.effortGA).toBe(true);
+      expect(config.effortTiers).toEqual(['low', 'medium', 'high', 'xhigh', 'max']);
+    });
+
     it('should get Claude Opus 5.5 config with correct specifications', () => {
       const config = anthropicProvider.getModelConfig('claude-opus-5-5');
 
@@ -165,10 +181,26 @@ describe('Anthropic Provider', () => {
       expect(config.effortTiers).toEqual(['low', 'medium', 'high', 'xhigh', 'max']);
     });
 
-    it('should resolve bare opus aliases to Claude Opus 5.5', () => {
+    it('should resolve bare opus aliases to Claude Opus 5.6', () => {
       const aliases = [
         'opus',
         'claude-opus',
+        'opus-5.6',
+        'opus-5-6',
+        'opus5.6',
+        'claude-opus-5.6',
+        'claude-opus-5-6',
+      ];
+
+      aliases.forEach((alias) => {
+        const config = anthropicProvider.getModelConfig(alias);
+        expect(config).toBeDefined();
+        expect(config.modelName).toBe('claude-opus-5-6');
+      });
+    });
+
+    it('should resolve Claude Opus 5.5 by its versioned aliases', () => {
+      const aliases = [
         'opus-5.5',
         'opus-5-5',
         'opus5.5',
@@ -222,6 +254,19 @@ describe('Anthropic Provider', () => {
       expect(config.maxThinkingTokens).toBe(64000);
     });
 
+    it('should get Claude Sonnet 5.6 config with correct specifications', () => {
+      const config = anthropicProvider.getModelConfig('claude-sonnet-5-6');
+
+      expect(config).toBeDefined();
+      expect(config.modelName).toBe('claude-sonnet-5-6');
+      expect(config.friendlyName).toBe('Claude Sonnet 5.6');
+      expect(config.contextWindow).toBe(1000000);
+      expect(config.maxOutputTokens).toBe(128000);
+      expect(config.supportsAdaptiveThinking).toBe(true);
+      expect(config.effortGA).toBe(true);
+      expect(config.effortTiers).toEqual(['low', 'medium', 'high', 'xhigh', 'max']);
+    });
+
     it('should get Claude Sonnet 5.5 config with correct specifications', () => {
       const config = anthropicProvider.getModelConfig('claude-sonnet-5-5');
 
@@ -235,10 +280,24 @@ describe('Anthropic Provider', () => {
       expect(config.effortTiers).toEqual(['low', 'medium', 'high', 'xhigh', 'max']);
     });
 
-    it('should resolve bare sonnet aliases to Claude Sonnet 5.5', () => {
+    it('should resolve bare sonnet aliases to Claude Sonnet 5.6', () => {
       const aliases = [
         'sonnet',
         'claude-sonnet',
+        'sonnet-5.6',
+        'sonnet-5-6',
+        'claude-sonnet-5.6',
+      ];
+
+      aliases.forEach((alias) => {
+        const config = anthropicProvider.getModelConfig(alias);
+        expect(config).toBeDefined();
+        expect(config.modelName).toBe('claude-sonnet-5-6');
+      });
+    });
+
+    it('should resolve Claude Sonnet 5.5 by its versioned aliases', () => {
+      const aliases = [
         'sonnet-5.5',
         'sonnet-5-5',
         'claude-sonnet-5.5',
@@ -552,9 +611,31 @@ describe('Anthropic Provider', () => {
       expect(callArgs.betas).not.toContain('context-1m-2025-08-07');
     });
 
+    it.each([
+      ['opus', 'claude-opus-5-6'],
+      ['sonnet', 'claude-sonnet-5-6'],
+    ])('should use always-on adaptive thinking and GA effort for %s (%s)', async (alias, model) => {
+      await anthropicProvider.invoke([{ role: 'user', content: 'Test' }], {
+        model: alias,
+        reasoning_effort: 'xhigh',
+        temperature: 0.5,
+        config: mockConfig,
+      });
+
+      const callArgs = mockCreate.mock.calls[0][0];
+      expect(callArgs.model).toBe(model);
+      expect(callArgs.max_tokens).toBe(128000);
+      expect(callArgs.thinking).toEqual({ type: 'adaptive' });
+      expect(callArgs.output_config).toEqual({ effort: 'xhigh' });
+      expect(callArgs.temperature).toBeUndefined();
+      expect(callArgs.betas).not.toContain('context-1m-2025-08-07');
+      expect(callArgs.betas).not.toContain('effort-2025-11-24');
+      expect(callArgs.betas).toContain('compact-2026-01-12');
+    });
+
     it('should use always-on adaptive thinking and GA effort for Opus 5.5', async () => {
       await anthropicProvider.invoke([{ role: 'user', content: 'Test opus-5.5' }], {
-        model: 'opus',
+        model: 'opus-5.5',
         reasoning_effort: 'xhigh',
         temperature: 0.5,
         config: mockConfig,
@@ -572,12 +653,12 @@ describe('Anthropic Provider', () => {
       expect(callArgs.betas).not.toContain('compact-2026-01-12');
     });
 
-    it('should default to Opus 5.5 when no model is given', async () => {
+    it('should default to Opus 5.6 when no model is given', async () => {
       await anthropicProvider.invoke([{ role: 'user', content: 'Hi' }], {
         config: mockConfig,
       });
 
-      expect(mockCreate.mock.calls[0][0].model).toBe('claude-opus-5-5');
+      expect(mockCreate.mock.calls[0][0].model).toBe('claude-opus-5-6');
     });
 
     it('should use adaptive thinking for Sonnet 4.6', async () => {
@@ -733,6 +814,8 @@ describe('Anthropic Provider', () => {
     });
 
     it.each([
+      ['claude-sonnet-5-6', true],
+      ['claude-opus-5-6', true],
       ['claude-sonnet-5-5', true],
       ['claude-opus-5-5', true],
       ['claude-opus-5', true],
