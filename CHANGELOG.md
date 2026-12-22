@@ -5,6 +5,13 @@ All notable changes to the Converse MCP Server project will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.15.0](https://github.com/FallDownTheSystem/converse/compare/v4.14.4...v4.15.0) (2026-12-22)
+
+
+### Features
+
+* add Claude Opus 5.6 and Sonnet 5.6 and make Opus 5.6 the claude default ([3319937](https://github.com/FallDownTheSystem/converse/commit/3319937dcf0051c5eb842f32e2b6f08b3ee3bf08))
+
 ## [4.14.4](https://github.com/FallDownTheSystem/converse/compare/v4.14.3...v4.14.4) (2026-12-21)
 
 
