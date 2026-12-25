@@ -19,10 +19,9 @@
  *   establishes workspace trust for the user's home directory.
  *
  * The provider registry key remains 'gemini-cli'; its namespaces are `gemini:`
- * and `agy:`. Gemini 4 Neon is the default; Antigravity serves it on paid
- * Google AI Pro and Ultra plans (Carbon only on Ultra), so Free and Plus plans
- * select `gemini:flash` (or set AGY_DEFAULT_MODEL). Antigravity no longer
- * offers Gemini 3.1 Pro.
+ * and `agy:`. Gemini 4 Neon is the default; Antigravity serves Neon and Carbon
+ * on paid Google AI Pro and Ultra plans only, so Free and Plus plans select
+ * `gemini:flash` (Gemini Helium) or set AGY_DEFAULT_MODEL.
  */
 
 import { existsSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -55,10 +54,9 @@ const PTY_COLS = 1000;
 
 /**
  * Supported Gemini models, keyed by the same model IDs the Google API provider
- * uses so a bare name resolves to one model whichever provider serves it. Each
- * maps to an agy display-name base that gets a reasoning-effort suffix
- * appended at spawn time. All are text-only (print mode has no image input
- * channel).
+ * uses so a bare name resolves to one model whichever provider serves it. agy's
+ * own model IDs are these IDs plus a reasoning-effort suffix (`agy models`
+ * lists them). All are text-only (print mode has no image input channel).
  */
 const SUPPORTED_MODELS = {
   'gemini-4-neon': {
@@ -86,9 +84,7 @@ const SUPPORTED_MODELS = {
       'gemini-pro',
       'gemini pro',
     ],
-    // agy display-name base; reasoning_effort selects one of agyEffortTiers
-    // as the parenthesized variant
-    agyModelBase: 'Gemini 4 Neon',
+    // reasoning_effort selects one of these as the agy model ID suffix
     agyEffortTiers: ['low', 'medium', 'high', 'xhigh'],
   },
   'gemini-4-carbon': {
@@ -102,7 +98,7 @@ const SUPPORTED_MODELS = {
     supportsThinking: true,
     timeout: DEFAULT_TIMEOUT_MS,
     description:
-      'Gemini 4 Carbon via Antigravity CLI (agy) - requires Antigravity Google OAuth login on a Google AI Ultra plan',
+      'Gemini 4 Carbon via Antigravity CLI (agy) - requires Antigravity Google OAuth login on a paid Google AI Pro or Ultra plan',
     aliases: [
       'carbon',
       'gemini-carbon',
@@ -110,7 +106,6 @@ const SUPPORTED_MODELS = {
       'gemini 4 carbon',
       '4-carbon',
     ],
-    agyModelBase: 'Gemini 4 Carbon',
     agyEffortTiers: ['low', 'medium', 'high'],
   },
   'gemini-4-hydrogen': {
@@ -124,7 +119,7 @@ const SUPPORTED_MODELS = {
     supportsThinking: true,
     timeout: DEFAULT_TIMEOUT_MS,
     description:
-      'Gemini 4 Hydrogen via Antigravity CLI (agy) - requires Antigravity Google OAuth login on a paid Google AI Pro or Ultra plan',
+      'Gemini 4 Hydrogen via Antigravity CLI (agy) - requires Antigravity Google OAuth login',
     aliases: [
       'hydrogen',
       'gemini-hydrogen',
@@ -132,13 +127,13 @@ const SUPPORTED_MODELS = {
       'gemini 4 hydrogen',
       '4-hydrogen',
     ],
-    agyModelBase: 'Gemini 4 Hydrogen',
     agyEffortTiers: ['low', 'medium', 'high', 'xhigh'],
   },
-  'gemini-3.8-flash': {
-    modelName: 'gemini-3.8-flash',
-    friendlyName: 'Gemini 3.8 Flash (via Antigravity CLI)',
-    contextWindow: 1048576,
+  'gemini-helium': {
+    modelName: 'gemini-helium',
+    friendlyName: 'Gemini Helium (via Antigravity CLI)',
+    // Antigravity caps Helium at 512K, half of the Gemini API window.
+    contextWindow: 524288,
     maxOutputTokens: 65536,
     supportsStreaming: true,
     supportsImages: false,
@@ -146,20 +141,9 @@ const SUPPORTED_MODELS = {
     supportsThinking: true,
     timeout: DEFAULT_TIMEOUT_MS,
     description:
-      'Gemini 3.8 Flash via Antigravity CLI (agy) - requires Antigravity Google OAuth login',
-    aliases: [
-      'flash',
-      'gemini-3.8',
-      'gemini3.8',
-      'gemini-3.8-flash-latest',
-      'flash-3.8',
-      'flash3.8',
-      'gemini-flash-3.8',
-      'gemini flash 3.8',
-      '3.8-flash',
-    ],
-    agyModelBase: 'Gemini 3.8 Flash',
-    agyEffortTiers: ['low', 'medium', 'high'],
+      'Gemini Helium via Antigravity CLI (agy) - requires Antigravity Google OAuth login',
+    aliases: ['helium', 'gemini helium', 'flash'],
+    agyEffortTiers: ['low', 'medium', 'high', 'xhigh'],
   },
 };
 
@@ -234,37 +218,15 @@ export function findAgyBinary() {
   return _cachedAgyPath;
 }
 
-// agy lists each catalog model as '<base> (Low)', '(Medium)', '(High)' and,
-// where the model offers it, '(XHigh)'.
-const AGY_TIER_LABELS = {
-  low: 'Low',
-  medium: 'Medium',
-  high: 'High',
-  xhigh: 'XHigh',
-};
-
 /**
- * Map a reasoning_effort value to the agy parenthesized variant suffix.
- * Unset effort selects High, agy's own default.
- * @param {string[]} tiers - The model's agyEffortTiers
- * @param {string} [reasoningEffort]
- * @returns {string} e.g. '(Low)', '(Medium)', '(High)', '(XHigh)'
- */
-function effortSuffix(tiers, reasoningEffort) {
-  if (!reasoningEffort) {
-    return '(High)';
-  }
-  const tier = clampReasoningEffort(reasoningEffort.toLowerCase(), tiers);
-  return `(${AGY_TIER_LABELS[tier]})`;
-}
-
-/**
- * Resolve a model name + reasoning_effort to the agy display name passed via
- * --model. The router hands over canonical catalog IDs; aliases are accepted
- * for direct callers.
+ * Resolve a model name + reasoning_effort to the agy model ID passed via
+ * --model. agy also accepts its display names there, but Google rewords those
+ * between releases, so only IDs are sent. The router hands over canonical
+ * catalog IDs; aliases are accepted for direct callers. Unset effort selects
+ * high.
  * @param {string} [model] - Catalog ID or alias; defaults to DEFAULT_MODEL
  * @param {string} [reasoningEffort]
- * @returns {string} agy --model value, e.g. 'Gemini 3.8 Flash (High)'
+ * @returns {string} agy --model value, e.g. 'gemini-4-neon-high'
  * @throws {GeminiCliProviderError} When the name is not in the catalog
  */
 export function resolveAgyModel(model, reasoningEffort) {
@@ -276,7 +238,10 @@ export function resolveAgyModel(model, reasoningEffort) {
       ErrorCodes.MODEL_NOT_FOUND,
     );
   }
-  return `${entry.agyModelBase} ${effortSuffix(entry.agyEffortTiers, reasoningEffort)}`;
+  const tier = reasoningEffort
+    ? clampReasoningEffort(reasoningEffort.toLowerCase(), entry.agyEffortTiers)
+    : 'high';
+  return `${entry.modelName}-${tier}`;
 }
 
 /**
@@ -711,12 +676,11 @@ async function executeAgy(messages, options) {
   const cleaned = cleanAgyOutput(output);
 
   if (exitCode !== 0) {
-    // agy's model list is per-plan (Neon and Hydrogen need a paid plan,
-    // Carbon needs Ultra), so a catalog model can still be missing for the
-    // signed-in account.
+    // agy gives the same error for a model outside the account's plan and for
+    // one Google renamed or retired, so the message has to name both causes.
     if (/not recognized as a known model/i.test(cleaned)) {
       throw new GeminiCliProviderError(
-        `Antigravity CLI (agy) does not offer "${agyModel}" to the signed-in account (Gemini 4 Neon and Hydrogen require a paid Google AI Pro or Ultra plan; Gemini 4 Carbon requires Ultra). Use gemini:flash, which every plan offers, or set AGY_DEFAULT_MODEL to change the default. agy output: ${cleaned.slice(0, 800)}`,
+        `Antigravity CLI (agy) does not recognize the model "${agyModel}". Either the signed-in account's plan does not include it (Gemini 4 Neon and Carbon require a paid Google AI Pro or Ultra plan), or the installed agy version no longer lists it under that ID. Compare with \`agy models\`, then pick another model (e.g. gemini:flash) or set AGY_DEFAULT_MODEL. agy output: ${cleaned.slice(0, 800)}`,
         ErrorCodes.MODEL_NOT_FOUND,
       );
     }

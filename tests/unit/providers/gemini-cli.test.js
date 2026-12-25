@@ -106,76 +106,64 @@ describe('Gemini CLI Provider - cleanAgyOutput', () => {
 });
 
 describe('Gemini CLI Provider - resolveAgyModel', () => {
-  it('maps neon names (and an omitted model) to Gemini 4 Neon with effort suffix', () => {
-    expect(resolveAgyModel('gemini-4-neon')).toBe('Gemini 4 Neon (High)');
-    expect(resolveAgyModel('neon')).toBe('Gemini 4 Neon (High)');
-    expect(resolveAgyModel('gemini-4')).toBe('Gemini 4 Neon (High)');
-    expect(resolveAgyModel()).toBe('Gemini 4 Neon (High)');
-    expect(resolveAgyModel('')).toBe('Gemini 4 Neon (High)');
-    expect(resolveAgyModel('  ')).toBe('Gemini 4 Neon (High)');
+  it('maps neon names (and an omitted model) to the Neon ID with effort suffix', () => {
+    expect(resolveAgyModel('gemini-4-neon')).toBe('gemini-4-neon-high');
+    expect(resolveAgyModel('neon')).toBe('gemini-4-neon-high');
+    expect(resolveAgyModel('gemini-4')).toBe('gemini-4-neon-high');
+    expect(resolveAgyModel()).toBe('gemini-4-neon-high');
+    expect(resolveAgyModel('')).toBe('gemini-4-neon-high');
+    expect(resolveAgyModel('  ')).toBe('gemini-4-neon-high');
   });
 
   it('maps pro names to Gemini 4 Neon', () => {
-    expect(resolveAgyModel('pro')).toBe('Gemini 4 Neon (High)');
-    expect(resolveAgyModel('gemini-pro')).toBe('Gemini 4 Neon (High)');
+    expect(resolveAgyModel('pro')).toBe('gemini-4-neon-high');
+    expect(resolveAgyModel('gemini-pro')).toBe('gemini-4-neon-high');
   });
 
   it('maps carbon names to Gemini 4 Carbon', () => {
-    expect(resolveAgyModel('gemini-4-carbon')).toBe('Gemini 4 Carbon (High)');
-    expect(resolveAgyModel('carbon')).toBe('Gemini 4 Carbon (High)');
+    expect(resolveAgyModel('gemini-4-carbon')).toBe('gemini-4-carbon-high');
+    expect(resolveAgyModel('carbon')).toBe('gemini-4-carbon-high');
   });
 
-  it('maps flash names to Gemini 3.8 Flash', () => {
-    expect(resolveAgyModel('gemini-3.8-flash')).toBe('Gemini 3.8 Flash (High)');
-    expect(resolveAgyModel('flash')).toBe('Gemini 3.8 Flash (High)');
-    expect(resolveAgyModel('gemini-3.8')).toBe('Gemini 3.8 Flash (High)');
+  it('maps helium names and flash to Gemini Helium', () => {
+    expect(resolveAgyModel('gemini-helium')).toBe('gemini-helium-high');
+    expect(resolveAgyModel('helium')).toBe('gemini-helium-high');
+    expect(resolveAgyModel('flash')).toBe('gemini-helium-high');
   });
 
-  it('applies the reasoning_effort suffix table', () => {
-    const flash = 'gemini-3.8-flash';
-    expect(resolveAgyModel(flash, 'none')).toBe('Gemini 3.8 Flash (Low)');
-    expect(resolveAgyModel(flash, 'minimal')).toBe('Gemini 3.8 Flash (Low)');
-    expect(resolveAgyModel(flash, 'low')).toBe('Gemini 3.8 Flash (Low)');
-    expect(resolveAgyModel(flash, 'medium')).toBe('Gemini 3.8 Flash (Medium)');
-    expect(resolveAgyModel(flash, 'high')).toBe('Gemini 3.8 Flash (High)');
-    expect(resolveAgyModel(flash, 'xhigh')).toBe('Gemini 3.8 Flash (High)');
-    expect(resolveAgyModel(flash, 'max')).toBe('Gemini 3.8 Flash (High)');
-    expect(resolveAgyModel('flash', 'medium')).toBe('Gemini 3.8 Flash (Medium)');
+  it('clamps reasoning_effort to the tiers of a model without xhigh', () => {
+    expect(resolveAgyModel('carbon', 'none')).toBe('gemini-4-carbon-low');
+    expect(resolveAgyModel('carbon', 'minimal')).toBe('gemini-4-carbon-low');
+    expect(resolveAgyModel('carbon', 'low')).toBe('gemini-4-carbon-low');
+    expect(resolveAgyModel('carbon', 'medium')).toBe('gemini-4-carbon-medium');
+    expect(resolveAgyModel('carbon', 'high')).toBe('gemini-4-carbon-high');
+    expect(resolveAgyModel('carbon', 'xhigh')).toBe('gemini-4-carbon-high');
+    expect(resolveAgyModel('carbon', 'max')).toBe('gemini-4-carbon-high');
   });
 
-  it('applies the same suffix table to Carbon', () => {
-    expect(resolveAgyModel('carbon', 'none')).toBe('Gemini 4 Carbon (Low)');
-    expect(resolveAgyModel('carbon', 'medium')).toBe('Gemini 4 Carbon (Medium)');
-    expect(resolveAgyModel('carbon', 'xhigh')).toBe('Gemini 4 Carbon (High)');
-    expect(resolveAgyModel('carbon', 'max')).toBe('Gemini 4 Carbon (High)');
-  });
-
-  it('gives Neon its extra XHigh variant', () => {
-    expect(resolveAgyModel('neon', 'none')).toBe('Gemini 4 Neon (Low)');
-    expect(resolveAgyModel('neon', 'medium')).toBe('Gemini 4 Neon (Medium)');
-    expect(resolveAgyModel('neon', 'xhigh')).toBe('Gemini 4 Neon (XHigh)');
-    expect(resolveAgyModel('neon', 'max')).toBe('Gemini 4 Neon (XHigh)');
-  });
-
-  it('gives Hydrogen its extra XHigh variant', () => {
-    expect(resolveAgyModel('gemini-4-hydrogen')).toBe('Gemini 4 Hydrogen (High)');
-    expect(resolveAgyModel('hydrogen', 'none')).toBe('Gemini 4 Hydrogen (Low)');
-    expect(resolveAgyModel('hydrogen', 'high')).toBe('Gemini 4 Hydrogen (High)');
-    expect(resolveAgyModel('hydrogen', 'xhigh')).toBe('Gemini 4 Hydrogen (XHigh)');
-    expect(resolveAgyModel('hydrogen', 'max')).toBe('Gemini 4 Hydrogen (XHigh)');
+  it('gives Neon, Hydrogen and Helium their extra xhigh variant', () => {
+    for (const id of ['gemini-4-neon', 'gemini-4-hydrogen', 'gemini-helium']) {
+      expect(resolveAgyModel(id)).toBe(`${id}-high`);
+      expect(resolveAgyModel(id, 'none')).toBe(`${id}-low`);
+      expect(resolveAgyModel(id, 'medium')).toBe(`${id}-medium`);
+      expect(resolveAgyModel(id, 'high')).toBe(`${id}-high`);
+      expect(resolveAgyModel(id, 'xhigh')).toBe(`${id}-xhigh`);
+      expect(resolveAgyModel(id, 'max')).toBe(`${id}-xhigh`);
+    }
   });
 
   it('is case-insensitive on catalog names', () => {
-    expect(resolveAgyModel('FLASH', 'max')).toBe('Gemini 3.8 Flash (High)');
+    expect(resolveAgyModel('FLASH', 'max')).toBe('gemini-helium-xhigh');
     expect(resolveAgyModel('GEMINI-4-CARBON', 'max')).toBe(
-      'Gemini 4 Carbon (High)',
+      'gemini-4-carbon-high',
     );
   });
 
   it('rejects agy display names, namespaced specs and unknown names', () => {
     for (const name of [
-      'Gemini 3.8 Flash (Low)',
-      'Gemini 4 Carbon (High)',
+      'Gemini Neon (Low)',
+      'Gemini Carbon (High)',
+      'gemini-3.8-flash',
       'gemini:flash',
       'gemini:pro',
       'gemini',
@@ -208,11 +196,12 @@ describe('Gemini CLI Provider - router resolution', () => {
   it('routes gemini:flash and gemini:pro to gemini-cli', () => {
     const providers = providersWithAgy(true);
     const cases = [
-      ['gemini:flash', 'gemini-3.8-flash'],
+      ['gemini:flash', 'gemini-helium'],
+      ['gemini:helium', 'gemini-helium'],
       ['gemini:pro', 'gemini-4-neon'],
       ['gemini:neon', 'gemini-4-neon'],
       ['gemini:carbon', 'gemini-4-carbon'],
-      ['GEMINI:FLASH', 'gemini-3.8-flash'],
+      ['GEMINI:FLASH', 'gemini-helium'],
       ['agy:pro', 'gemini-4-neon'],
     ];
     for (const [spec, model] of cases) {
@@ -238,7 +227,7 @@ describe('Gemini CLI Provider - router resolution', () => {
       providers: { agydefaultmodel: 'flash' },
     });
     expect(result.status).toBe('ok');
-    expect(result.resolvedModel).toBe('gemini-3.8-flash');
+    expect(result.resolvedModel).toBe('gemini-helium');
   });
 
   it('prefers gemini-cli for shared bare Gemini IDs, with google as failover', () => {
@@ -288,14 +277,14 @@ describe('Gemini CLI Provider - router resolution', () => {
 
 describe('Gemini CLI Provider - getModelConfig', () => {
   it('resolves canonical IDs and aliases', () => {
-    expect(geminiCliProvider.getModelConfig('gemini-3.8-flash')?.modelName).toBe(
-      'gemini-3.8-flash',
+    expect(geminiCliProvider.getModelConfig('gemini-helium')?.modelName).toBe(
+      'gemini-helium',
     );
     expect(
       geminiCliProvider.getModelConfig('gemini-4-carbon')?.modelName,
     ).toBe('gemini-4-carbon');
     expect(geminiCliProvider.getModelConfig('flash')?.modelName).toBe(
-      'gemini-3.8-flash',
+      'gemini-helium',
     );
     expect(geminiCliProvider.getModelConfig('pro')?.modelName).toBe(
       'gemini-4-neon',
@@ -310,14 +299,13 @@ describe('Gemini CLI Provider - getModelConfig', () => {
     const config = geminiCliProvider.getModelConfig(
       geminiCliProvider.defaultModel,
     );
-    expect(config.agyModelBase).toBe('Gemini 4 Neon');
     expect(config.friendlyName).toContain('Gemini 4 Neon');
     expect(config.contextWindow).toBe(524288);
   });
 
   it('does not match agy display names or namespaced specs', () => {
-    expect(geminiCliProvider.getModelConfig('Gemini 3.8 Flash (High)')).toBeNull();
-    expect(geminiCliProvider.getModelConfig('Gemini 4 Carbon (High)')).toBeNull();
+    expect(geminiCliProvider.getModelConfig('Gemini Helium (High)')).toBeNull();
+    expect(geminiCliProvider.getModelConfig('Gemini Carbon (High)')).toBeNull();
     expect(geminiCliProvider.getModelConfig('gemini:flash')).toBeNull();
     expect(geminiCliProvider.getModelConfig('gemini')).toBeNull();
   });
@@ -328,10 +316,8 @@ describe('Gemini CLI Provider - getModelConfig', () => {
       'gemini-4-neon',
       'gemini-4-carbon',
       'gemini-4-hydrogen',
-      'gemini-3.8-flash',
+      'gemini-helium',
     ]);
-    expect(models['gemini-4-carbon'].agyModelBase).toBe('Gemini 4 Carbon');
-    expect(models['gemini-3.8-flash'].agyModelBase).toBe('Gemini 3.8 Flash');
     for (const id of Object.keys(models)) {
       expect(getProviders().google.getModelConfig(id)).toBeTruthy();
     }
@@ -403,7 +389,7 @@ describe('Gemini CLI Provider - runAgy (mocked PTY)', () => {
     const fake = makeFakePty();
     const promise = runAgy({
       prompt: 'hello world',
-      model: 'Gemini 3.8 Flash (Low)',
+      model: 'gemini-helium-low',
       timeoutMs: 5000,
       ptyLib: fake.ptyLib,
       agyPath: 'C:/fake/agy.exe',
@@ -422,7 +408,7 @@ describe('Gemini CLI Provider - runAgy (mocked PTY)', () => {
     const pIdx = args.indexOf('-p');
     expect(args[pIdx + 1]).toBe('hello world');
     const mIdx = args.indexOf('--model');
-    expect(args[mIdx + 1]).toBe('Gemini 3.8 Flash (Low)');
+    expect(args[mIdx + 1]).toBe('gemini-helium-low');
   });
 
   it('routes an oversize prompt to file mode (argv stays small, prompt.md written)', async () => {
@@ -430,7 +416,7 @@ describe('Gemini CLI Provider - runAgy (mocked PTY)', () => {
     const bigPrompt = 'x'.repeat(30000);
     const promise = runAgy({
       prompt: bigPrompt,
-      model: 'Gemini 4 Carbon (High)',
+      model: 'gemini-4-carbon-high',
       timeoutMs: 5000,
       ptyLib: fake.ptyLib,
       agyPath: 'C:/fake/agy.exe',
@@ -458,7 +444,7 @@ describe('Gemini CLI Provider - runAgy (mocked PTY)', () => {
     const controller = new AbortController();
     const promise = runAgy({
       prompt: 'hello',
-      model: 'Gemini 3.8 Flash (Low)',
+      model: 'gemini-helium-low',
       timeoutMs: 5000,
       signal: controller.signal,
       ptyLib: fake.ptyLib,
@@ -479,7 +465,7 @@ describe('Gemini CLI Provider - runAgy (mocked PTY)', () => {
     const controller = new AbortController();
     const promise = runAgy({
       prompt: 'hello',
-      model: 'Gemini 3.8 Flash (Low)',
+      model: 'gemini-helium-low',
       timeoutMs: 5000,
       signal: controller.signal,
       ptyLib: fake.ptyLib,
@@ -501,7 +487,7 @@ describe('Gemini CLI Provider - runAgy (mocked PTY)', () => {
     await expect(
       runAgy({
         prompt: 'hello',
-        model: 'Gemini 3.8 Flash (Low)',
+        model: 'gemini-helium-low',
         timeoutMs: 5000,
         signal: controller.signal,
         ptyLib: fake.ptyLib,
@@ -521,7 +507,7 @@ describe('Gemini CLI Provider - invoke error mapping (mocked PTY)', () => {
     // and output that the provider maps into an error.
     const promise = runAgy({
       prompt: 'hi',
-      model: 'Gemini 3.8 Flash (Low)',
+      model: 'gemini-helium-low',
       timeoutMs: 5000,
       ptyLib: fake.ptyLib,
       agyPath: 'C:/fake/agy.exe',
@@ -538,7 +524,7 @@ describe('Gemini CLI Provider - invoke error mapping (mocked PTY)', () => {
     await expect(
       geminiCliProvider.invoke(
         [{ role: 'user', content: [{ type: 'image', source: { data: 'x' } }] }],
-        { model: 'gemini-3.8-flash', config: {} },
+        { model: 'gemini-helium', config: {} },
       ),
     ).rejects.toThrow(/images are not supported/i);
   });
@@ -571,13 +557,14 @@ describe('Gemini CLI Provider - invoke error mapping (mocked PTY)', () => {
       });
       await vi.waitFor(() => expect(fake.calls.length).toBe(1));
       fake.emitData(
-        'error: invalid model selection (--model "Gemini 4 Neon (High)" --effort ""): model Gemini 4 Neon (High) is not recognized as a known model or custom model in settings\r\nAvailable models:\r\n  Gemini 3.8 Flash (High)\r\n',
+        'error: invalid model selection (--model "gemini-4-neon-high" --effort ""): model gemini-4-neon-high is not recognized as a known model or custom model in settings\r\nAvailable models:\r\n  Gemini Helium (High)\r\n',
       );
       fake.emitExit(1);
-      await expect(promise).rejects.toMatchObject({
-        code: ErrorCodes.MODEL_NOT_FOUND,
-        message: expect.stringContaining('paid Google AI Pro or Ultra plan'),
-      });
+      const error = await promise.catch((e) => e);
+      expect(error.code).toBe(ErrorCodes.MODEL_NOT_FOUND);
+      expect(error.message).toContain('paid Google AI Pro or Ultra plan');
+      expect(error.message).toContain('no longer lists it');
+      expect(error.message).toContain('Gemini Helium (High)');
     } finally {
       vi.doUnmock('@lydell/node-pty');
       vi.resetModules();

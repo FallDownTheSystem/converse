@@ -173,6 +173,22 @@ const SUPPORTED_MODELS = {
       '4-hydrogen',
     ],
   },
+  'gemini-helium': {
+    modelName: 'gemini-helium',
+    friendlyName: 'Gemini (Helium)',
+    contextWindow: 1048576, // 1M tokens, shared by input and output
+    maxOutputTokens: 65536,
+    supportsStreaming: true,
+    supportsImages: true,
+    supportsThinking: true,
+    supportsWebSearch: true,
+    thinkingMode: 'level',
+    thinkingLevels: ['minimal', 'low', 'medium', 'high', 'xhigh'],
+    timeout: 900000,
+    description:
+      'Gemini Helium - Fast model for high-volume coding, parallel subagents and everyday tasks, successor to Gemini 4 Hydrogen (1M context)',
+    aliases: ['helium', 'gemini helium'],
+  },
   'gemini-3.5-flash': {
     modelName: 'gemini-3.5-flash',
     friendlyName: 'Gemini (Flash 3.5)',

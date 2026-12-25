@@ -30,13 +30,14 @@ This guide documents all supported AI providers in the Converse MCP Server and t
   - `gemini-4-neon` (default; aliases: `neon`, `pro`, `gemini-pro`) - Frontier-level reasoning with fast task completion for complex coding, knowledge work and science; thinking levels low/medium/high/xhigh (default high); paid API tier only (1M unified context, 65K output)
   - `gemini-4-carbon` (alias: `carbon`) - Strongest Gemini model for long-horizon software engineering, scientific reasoning and agentic work; thinking levels low/medium/high; paid API tier only (1M unified context, 65K output)
   - `gemini-4-hydrogen` (alias: `hydrogen`) - Fast Gemini 4 model for everyday coding and agentic workflows; thinking levels low/medium/high/xhigh; available on every API tier (1M unified context, 65K output)
+  - `gemini-helium` (alias: `helium`) - Fast model for high-volume coding, parallel subagents and everyday tasks, successor to Gemini 4 Hydrogen; thinking levels minimal/low/medium/high/xhigh (1M unified context, 65K output)
   - `gemini-3.1-pro-preview` (aliases: `gemini-3.1-pro`, `gemini-3`) - Gemini 3.1 Pro reasoning with expanded thinking levels (1M context, 64K output)
   - `gemini-3.5-flash` (aliases: `gemini-3.5`, `flash-3.5`) - Frontier-level agentic and coding performance at Flash speed (1M context, 65K output)
   - `gemini-3.8-flash` (aliases: `gemini-3.8`, `flash-3.8`) - Current-generation Flash with stronger long-horizon agentic performance (1M context, 65K output; thinking levels low/medium/high — no minimal)
   - `gemini-2.5-pro` (alias: `pro 2.5`) - Deep reasoning with thinking budget (1M context, 65K output)
   - `gemini-2.5-flash` (alias: `flash`) - Ultra-fast model with thinking budget (1M context, 65K output)
   - `gemini-2.5-flash-lite` (alias: `flash-lite`) - Lightweight fast model (1M context, 65K output)
-- **Note**: The **Antigravity CLI** provider (`agy`, OAuth-based access) serves `gemini-4-neon`, `gemini-4-carbon`, `gemini-4-hydrogen` and `gemini-3.8-flash`, and it comes before the Google API in bare-name order. When `agy` is installed, bare `pro` and `gemini-pro` resolve to Gemini 4 Neon on Antigravity first, with the Google API as failover; bare `gemini-3.1-pro-preview` routes to the Google API only. The bare name `gemini` is the Antigravity namespace. Use `google:<model>` (e.g. `google:pro`, `google:gemini-2.5-flash`) to always use the Google API. Names only the Google API serves (e.g. `gemini-2.5-pro`, `gemini-3.5-flash`) route there directly.
+- **Note**: The **Antigravity CLI** provider (`agy`, OAuth-based access) serves `gemini-4-neon`, `gemini-4-carbon`, `gemini-4-hydrogen` and `gemini-helium`, and it comes before the Google API in bare-name order. When `agy` is installed, bare `pro` and `gemini-pro` resolve to Gemini 4 Neon on Antigravity first, with the Google API as failover; bare `gemini-3.1-pro-preview` routes to the Google API only. The bare name `gemini` is the Antigravity namespace. Use `google:<model>` (e.g. `google:pro`, `google:gemini-2.5-flash`) to always use the Google API. Names only the Google API serves (e.g. `gemini-2.5-pro`, `gemini-3.8-flash`) route there directly.
 
 ### X.AI (Grok)
 - **API Key Format**: `xai-...` (starts with `xai-`)
@@ -162,13 +163,13 @@ This guide documents all supported AI providers in the Converse MCP Server and t
   2. Authenticate: run `agy` once interactively and complete the Google OAuth login. This also establishes workspace trust for your home directory (the provider spawns each call in a per-call subdirectory under `~/.converse/agy-runs`).
 - **Availability**: The `agy` binary is found on PATH or at the platform install location
 - **Environment Variables**:
-  - `AGY_DEFAULT_MODEL` - Model used for bare `gemini` and `auto` (default: `gemini-4-neon`, requires a paid Google AI Pro or Ultra plan; Free and Plus plans can use `gemini:flash` or set `AGY_DEFAULT_MODEL=gemini-3.8-flash`)
+  - `AGY_DEFAULT_MODEL` - Model used for bare `gemini` and `auto` (default: `gemini-4-neon`, requires a paid Google AI Pro or Ultra plan; Free and Plus plans can use `gemini:flash` or set `AGY_DEFAULT_MODEL=gemini-helium`)
 - **Namespaces**: `gemini`, `agy`, `antigravity`, `gemini-cli` (all equivalent, e.g. `agy:pro`)
 - **Supported Models** (text-only — print mode has no image input channel):
   - `gemini-4-neon` (aliases: `neon`, `pro`, `gemini-pro`, ...) - Gemini 4 Neon, paid Pro and Ultra plans, 512K context on Antigravity (default; `gemini` alone = `gemini:gemini-4-neon`; `gemini:pro`); `reasoning_effort: "xhigh"` selects its XHigh variant
-  - `gemini-4-carbon` (aliases: `carbon`, `gemini-carbon`, ...) - Gemini 4 Carbon, Ultra only (`gemini:carbon`)
-  - `gemini-4-hydrogen` (aliases: `hydrogen`, `gemini-hydrogen`, ...) - Gemini 4 Hydrogen, paid Pro and Ultra plans (`gemini:hydrogen`); `reasoning_effort: "xhigh"` selects its XHigh variant
-  - `gemini-3.8-flash` (aliases: `flash`, `gemini-3.8`, `flash-3.8`, ...) - Gemini 3.8 Flash (`gemini:flash`)
+  - `gemini-4-carbon` (aliases: `carbon`, `gemini-carbon`, ...) - Gemini 4 Carbon, paid Pro and Ultra plans (`gemini:carbon`)
+  - `gemini-4-hydrogen` (aliases: `hydrogen`, `gemini-hydrogen`, ...) - Gemini 4 Hydrogen, every plan (`gemini:hydrogen`); `reasoning_effort: "xhigh"` selects its XHigh variant
+  - `gemini-helium` (aliases: `helium`, `flash`) - Gemini Helium, every plan, 512K context on Antigravity (`gemini:flash`); `reasoning_effort: "xhigh"` selects its XHigh variant
   - Every model has Low, Medium, and High variants selected by `reasoning_effort`.
 
 **Key Features:**
@@ -222,7 +223,7 @@ agy
 **Differences from Google API Provider:**
 - **Authentication**: Google OAuth via `agy` vs API Key (Google API)
 - **Billing**: Antigravity subscription/compute allowance vs pay-per-use API
-- **Model Routing**: `gemini` / `gemini:<model>` / `agy:<model>` → Antigravity CLI provider; `google:<model>` → Google API provider; bare `pro` and `gemini-pro` resolve to Gemini 4 Neon on Antigravity first, then the Google API on authentication/availability failure. Bare `gemini-3.1-pro-preview` routes to the Google API only. Bare `gemini-3.8-flash` is served by both providers and tries Antigravity first; bare `flash` is Gemini 3.8 Flash on Antigravity but Gemini 2.5 Flash on the Google API, so it does not fail over between them.
+- **Model Routing**: `gemini` / `gemini:<model>` / `agy:<model>` → Antigravity CLI provider; `google:<model>` → Google API provider; bare `pro` and `gemini-pro` resolve to Gemini 4 Neon on Antigravity first, then the Google API on authentication/availability failure. Bare `gemini-3.1-pro-preview` and `gemini-3.8-flash` route to the Google API only. Bare `gemini-helium` is served by both providers and tries Antigravity first; bare `flash` is Gemini Helium on Antigravity but Gemini 2.5 Flash on the Google API, so it does not fail over between them.
 - **Images**: Not supported (text-only) vs full multimodal on the Google API provider
 - **Permissions**: `agy` runs with `--dangerously-skip-permissions` (headless calls cannot prompt), so every tool request, including shell commands and file writes, is auto-approved. Bare names and `auto` reach it whenever `agy` is installed; use `google:<model>` to keep a request on the plain API.
 
@@ -270,7 +271,7 @@ agy
   - `copilot` - GPT-6.2 Sol, or `COPILOT_DEFAULT_MODEL`
   - OpenAI: `gpt-6.2-sol` (aliases: `gpt-6`, `gpt-6.2`, `gpt-5`, `sol`), `gpt-6.3-astra` (aliases: `astra`, `gpt-6.3`), `gpt-6.1-sol` (alias: `gpt-6.1`), `gpt-6-sol`, `gpt-6-luna` (alias: `luna`), `gpt-5.6-sol` (alias: `gpt-5.6`), `gpt-5.6-terra`, `gpt-5.6-luna`
   - Anthropic: `claude-opus-5.6` (aliases: `opus`, `claude`; Copilot Pro+/Max/Business/Enterprise; Business and Enterprise admins must enable its policy unless the enterprise has zero data retention), `claude-opus-5.5` (Copilot Pro+/Max/Business/Enterprise), `claude-fable-5.2` (alias: `fable`), `claude-fable-5.1`, `claude-fable-5`, `claude-sonnet-5.6` (alias: `sonnet`), `claude-sonnet-5.5`, `claude-haiku-5.5` (alias: `haiku`), `claude-sonnet-5`, `claude-opus-5`, `claude-opus-4.8`
-  - Google: `gemini-4-neon` (aliases: `gemini`, `neon`, `gemini-4`), `gemini-4-carbon` (alias: `carbon`), `gemini-4-hydrogen` (alias: `hydrogen`), `gemini-3.8-flash` (alias: `gemini-flash`)
+  - Google: `gemini-4-neon` (aliases: `gemini`, `neon`, `gemini-4`), `gemini-4-carbon` (alias: `carbon`), `gemini-4-hydrogen` (alias: `hydrogen`), `gemini-helium` (alias: `helium`), `gemini-3.8-flash` (alias: `gemini-flash`)
 - **Reasoning**: The GPT-6 and GPT-5.6 tiers accept `reasoning_effort` (clamped onto Copilot's `low`–`xhigh`).
 - **Unknown IDs**: Any other `copilot:<id>` is rejected with suggestions; only the IDs and aliases above are accepted.
 
@@ -399,7 +400,7 @@ Routing is derived entirely from each provider's model list (canonical IDs plus 
 
 3. **Bare `model`** — an ID or alias without a namespace goes to the first provider, in this order, whose list contains the name and that is set up: Codex, Antigravity CLI, Claude Agent SDK, OpenAI, Google, X.AI, Anthropic, Mistral, DeepSeek, OpenRouter, Abliteration.
    - "Set up" means an API key for API providers; for Codex, the SDK plus a login file or `CODEX_API_KEY`; for the Claude Agent SDK, the SDK plus a login file, a macOS login, or `CLAUDE_CODE_OAUTH_TOKEN`/`ANTHROPIC_API_KEY`; for Antigravity, the `agy` binary.
-   - If that provider fails with an authentication or availability error (including an expired login, which is only detected at call time), the next set-up provider that serves **the same model** takes over. A provider whose alias of that name points at a different model is never substituted (bare `flash` is Gemini 3.8 Flash on Antigravity and Gemini 2.5 Flash on the Google API).
+   - If that provider fails with an authentication or availability error (including an expired login, which is only detected at call time), the next set-up provider that serves **the same model** takes over. A provider whose alias of that name points at a different model is never substituted (bare `flash` is Gemini Helium on Antigravity and Gemini 2.5 Flash on the Google API).
    - Copilot never serves bare names; use `copilot:<model>`.
 
 4. **`auto`** — the first available provider's default model, in the priority order above with Copilot between the Claude Agent SDK and OpenAI.
@@ -456,7 +457,7 @@ Examples:
 ### Model Not Found
 - Use model identifiers or aliases as listed above; anything else is rejected with up to three "Did you mean" suggestions
 - Check the namespace: a model must be in that provider's list (`openai:spark` fails and suggests `codex:spark`)
-- Aliases can differ per provider (e.g., `gemini:flash` → "gemini-3.8-flash" on the Antigravity CLI, `google:flash` → "gemini-2.5-flash")
+- Aliases can differ per provider (e.g., `gemini:flash` → "gemini-helium" on the Antigravity CLI, `google:flash` → "gemini-2.5-flash")
 - Note: bare "claude" routes to the Claude Agent SDK provider, not the Anthropic API
 - A "none is available" error means the model exists but no provider serving it is set up; the message names the setup step for each
 - Check provider documentation for model availability in your region

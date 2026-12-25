@@ -141,7 +141,7 @@ describe('Model Routing', () => {
       expect(candidatesOf(route('openai:gpt-6.3-astra'))).toEqual(['openai:gpt-6.3-astra']);
       expect(candidatesOf(route('copilot:astra'))).toEqual(['copilot:gpt-6.3-astra']);
       expect(candidatesOf(route('gemini:pro'))).toEqual(['gemini-cli:gemini-4-neon']);
-      expect(candidatesOf(route('agy:flash'))).toEqual(['gemini-cli:gemini-3.8-flash']);
+      expect(candidatesOf(route('agy:flash'))).toEqual(['gemini-cli:gemini-helium']);
       expect(candidatesOf(route('claude:fable'))).toEqual(['claude:claude-fable-5-2']);
       expect(candidatesOf(route('copilot:sonnet'))).toEqual(['copilot:claude-sonnet-5.6']);
     });
@@ -208,6 +208,10 @@ describe('Model Routing', () => {
         'gemini-cli:gemini-4-hydrogen',
         'google:gemini-4-hydrogen',
       ]);
+      expect(candidatesOf(route('helium'))).toEqual([
+        'gemini-cli:gemini-helium',
+        'google:gemini-helium',
+      ]);
     });
 
     it('skips unavailable providers', () => {
@@ -217,8 +221,8 @@ describe('Model Routing', () => {
     });
 
     it('never fails over to a provider whose alias names a different model', () => {
-      // gemini-cli's `flash` is Gemini 3.8 Flash; google's is Gemini 2.5 Flash.
-      expect(candidatesOf(route('flash'))).toEqual(['gemini-cli:gemini-3.8-flash']);
+      // gemini-cli's `flash` is Gemini Helium; google's is Gemini 2.5 Flash.
+      expect(candidatesOf(route('flash'))).toEqual(['gemini-cli:gemini-helium']);
       expect(candidatesOf(route('flash', { unavailable: ['gemini-cli'] }))).toEqual([
         'google:gemini-2.5-flash',
       ]);

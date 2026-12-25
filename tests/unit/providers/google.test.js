@@ -211,6 +211,16 @@ describe('Google Provider', () => {
       expect(hydrogen.thinkingMode).toBe('level');
       expect(hydrogen.thinkingLevels).toEqual(['low', 'medium', 'high', 'xhigh']);
     });
+
+    it('should include Gemini Helium with minimal and xhigh thinking levels', () => {
+      const helium = googleProvider.getModelConfig('helium');
+
+      expect(helium.modelName).toBe('gemini-helium');
+      expect(helium.contextWindow).toBe(1048576);
+      expect(helium.maxOutputTokens).toBe(65536);
+      expect(helium.thinkingMode).toBe('level');
+      expect(helium.thinkingLevels).toEqual(['minimal', 'low', 'medium', 'high', 'xhigh']);
+    });
   });
 
   describe('getModelConfig', () => {
