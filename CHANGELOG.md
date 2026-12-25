@@ -5,6 +5,13 @@ All notable changes to the Converse MCP Server project will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.15.3](https://github.com/FallDownTheSystem/converse/compare/v4.15.2...v4.15.3) (2026-12-25)
+
+
+### Bug Fixes
+
+* send agy model IDs and point gemini:flash at Gemini Helium ([c692864](https://github.com/FallDownTheSystem/converse/commit/c692864646f9f2bf40dda1643d138267fb919522))
+
 ## [4.15.2](https://github.com/FallDownTheSystem/converse/compare/v4.15.1...v4.15.2) (2026-12-25)
 
 
